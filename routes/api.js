@@ -81,12 +81,13 @@ function APIRouter(app) {
         proxyDepth: app.config.trustProxyDepth
     });
 
+    const signInLimit = require("../util/SignInRateLimitConfig")(process.env);
     const signInRatelimit = new Ratelimit(require("../util/RatelimitStore")(), {
-        freeRetries: 5, // 5 sign in attempts per 15-60 minutes
+        freeRetries: signInLimit.freeRetries,
         attachResetToRequest: false,
         refreshTimeoutOnRequest: false,
-        minWait: 15 * 60 * 1000, // 15 minutes,
-        maxWait: 60 * 60 * 1000, // 1 hour, 
+        minWait: signInLimit.minWait,
+        maxWait: signInLimit.maxWait,
         failCallback: (req, res, next, nextValidRequestDate) => {
             res.status(429).json({success: false, error: {message: "You have exceeded the sign in attempt limit. Try again later."}});
         },

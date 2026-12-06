@@ -1,0 +1,133 @@
+/* Общие декоративные слои новогоднего диалога. Подключать селектором диалога. */
+.dialog-ctn:has(#sign-in-dialog [tab-name="sign-up"].active) { background: rgba(5, 10, 30, .75); }
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) {
+  max-width: 580px;
+  border: 2px solid #5878b8;
+  border-radius: 6px;
+  background: #0E203F;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  overflow: visible;
+  color: #fff;
+}
+/* Переиспользуемые ресурсы и размеры декоративного слоя модалки. */
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) {
+  --ny-snow: url('/img/ny-modal-snow.svg?v=23');
+  --ny-lights: url('/img/ny-modal-lights.svg?v=25');
+  --ny-gold: url('/img/ny-modal-gold.svg?v=22');
+  --ny-red: url('/img/ny-modal-red.svg?v=22');
+  --ny-decor-width: 34%;
+}
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active)::before,
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active)::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -33px;
+  height: 150px;
+  pointer-events: none;
+  background-image: var(--ny-lights);
+  background-size: 195px 105px;
+  background-position: 30px 31px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active)::before { left: -12px; width: 255px; background-position: 89px 31px; transform: scaleX(-1); }
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active)::after { right: -12px; width: 255px; background-position: 89px 31px; }
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .pages::before,
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .pages::after {
+  content: ''; position: absolute; z-index: 3; top: -35px; width: 198px; height: 66px;
+  pointer-events: none; background: var(--ny-snow) no-repeat center / 198px 66px;
+  image-rendering: pixelated;
+}
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .pages::before { left: -14px; }
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .pages::after { right: -14px; background-image: url('/img/ny-modal-snow-right.svg?v=23'); }
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .close {
+  top: 17px; right: 16px; z-index: 4; width: 34px; height: 34px;
+  color: #ffcc4d; opacity: 1; font-size: 30px; font-weight: 700; line-height: 34px; text-shadow: none;
+}
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .close:hover { color: #ffe08a; text-shadow: 0 0 8px rgba(255,200,80,.6); }
+#sign-in-dialog .pages > [tab-name="sign-up"] { padding: 130px 24px 25px; text-align: center; }
+#sign-in-dialog .pages > [tab-name="sign-up"] .heading { padding-left: 0; padding-right: 0; }
+@media (min-width: 560px) { #sign-in-dialog .pages > [tab-name="sign-up"] .heading h1 { white-space: nowrap; } }
+#sign-in-dialog .pages > [tab-name="sign-up"] .heading::before,
+#sign-in-dialog .pages > [tab-name="sign-up"] .heading::after {
+  content: ''; position: absolute; z-index: 1; top: -2px; width: 48px; height: 180px; pointer-events: none;
+  background: var(--ny-gold) no-repeat center bottom / 48px 99px, linear-gradient(#e8a93a, #e8a93a) center top / 2px 84px no-repeat; image-rendering: pixelated;
+  transform-origin: top center; animation: ornament-sway 4.5s ease-in-out infinite alternate;
+}
+#sign-in-dialog .pages > [tab-name="sign-up"] .heading::before { left: 2px; }
+#sign-in-dialog .pages > [tab-name="sign-up"] .heading::after { left: 46px; height: 215px; background-image: var(--ny-red), linear-gradient(#e8a93a, #e8a93a); background-size: 48px 99px, 2px 119px; }
+@keyframes ornament-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { #sign-in-dialog .pages > [tab-name="sign-up"] .heading::before, #sign-in-dialog .pages > [tab-name="sign-up"] .heading::after { animation: none; } }
+#sign-in-dialog .pages > [tab-name="sign-up"] .heading .site { color: #8793b5; font-size: 15px; letter-spacing: .15em; }
+#sign-in-dialog .pages > [tab-name="sign-up"] .heading h1 { color: #fff; font-size: 44px; font-weight: 300; line-height: 1.1; }
+#sign-in-dialog .pages > [tab-name="sign-up"] .subhead { color: #a9dcf0; font-size: 18px; letter-spacing: 0; text-wrap: balance; }
+#sign-in-dialog .pages > [tab-name="sign-up"] .alert-info {
+  position: relative;
+  width: 78%;
+  margin: 0 auto;
+  padding: 25px 24px 25px 88px;
+  border: 0;
+  border-bottom: 3px solid #124028;
+  border-radius: 3px;
+  background: linear-gradient(#1f6a45, #1a5c3c);
+  color: #cfe3d6;
+  text-align: left;
+}
+#sign-in-dialog .pages > [tab-name="sign-up"] .alert-info::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 30px; width: 34px;
+  background: #c43a3a; border-left: 2px solid #ffcc4d; border-right: 2px solid #ffcc4d; pointer-events: none;
+}
+#sign-in-dialog .pages > [tab-name="sign-up"] .alert-info h4 { color: #fff; font-size: 26px; font-weight: 700; }
+#sign-in-dialog .pages > [tab-name="sign-up"] .alert-info p { font-size: 19px; line-height: 1.35; }
+#sign-in-dialog .pages > [tab-name="sign-up"] .alert-info a[href="/auth/openid"] {
+  display: inline-block; max-width: 100%; white-space: normal;
+  margin-top: 12px; padding: 12px 20px; border: 0; border-radius: 14px;
+  background: linear-gradient(#ffd474, #ffb83d); color: #111725; font-size: 20px; font-weight: 700;
+  box-shadow: 0 4px 0 #a96724, 0 6px 8px rgba(0,0,0,.25);
+  transition: transform .12s, box-shadow .12s;
+}
+#sign-in-dialog .pages > [tab-name="sign-up"] .alert-info a[href="/auth/openid"]:hover { transform: translateY(-2px); outline: 3px solid #ffe08a; box-shadow: 0 4px 0 #a96724, 0 0 18px rgba(255,200,60,.7); }
+#sign-in-dialog .pages > [tab-name="sign-up"] .alert-info a[href="/auth/openid"]:active { transform: translateY(1px); box-shadow: 0 2px 0 #a96724; }
+#sign-in-dialog .pages > [tab-name="sign-up"] .alert-info a[href="/auth/openid"]:focus-visible { outline: 3px dotted #ffe08a; outline-offset: 3px; }
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .switchers > div > div { margin: 0 48px; padding: 20px 0 24px; border-color: #24356a; }
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .switchers::before,
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .switchers::after {
+  content: '❄'; position: absolute; bottom: 12px; color: #e8f7ff; font-size: 27px; line-height: 1; pointer-events: none;
+}
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .switchers::before { left: 10px; }
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .switchers::after { right: 10px; }
+#sign-in-dialog .pages > [tab-name="sign-up"] .alert-info::after { content: '✦'; position: absolute; right: -35px; bottom: 12px; color: #ffcc4d; pointer-events: none; }
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) .switchers .headline { color: #8793b5; font-size: 14px; }
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) .switchers .action-label { color: #fff; font-size: 20px; }
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) .switchers .call-to-action a { color: #6fd3f5; background: transparent; box-shadow: none; text-transform: uppercase; font-size: 18px; }
+#sign-in-dialog:has(.pages > [tab-name="sign-up"].active) .switchers .call-to-action a:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 650px) {
+  .dialog-ctn:has(#sign-in-dialog .pages > [tab-name="sign-up"].active) { overflow-y: auto; padding: 12px; }
+  #sign-in-dialog:has(.pages > [tab-name="sign-up"].active) { position: relative; inset: auto; max-width: 580px !important; width: 100%; margin: auto; }
+  #sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .pages { overflow: visible; }
+}
+@media (max-width: 559px) {
+  #sign-in-dialog:has(.pages > [tab-name="sign-up"].active)::before,
+  #sign-in-dialog:has(.pages > [tab-name="sign-up"].active)::after { width: 170px; top: -22px; background-size: 140px 82px; background-position: 50px 20px; }
+  #sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .pages::before,
+  #sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .pages::after { width: 132px; height: 44px; top: -24px; background-size: 132px 44px; }
+  #sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .pages::before { left: -8px; }
+  #sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .pages::after { right: -8px; }
+  #sign-in-dialog .pages > [tab-name="sign-up"] .heading::before,
+  #sign-in-dialog .pages > [tab-name="sign-up"] .heading::after { transform-origin: top center; }
+}
+@media (max-width: 480px) {
+  #sign-in-dialog .pages > [tab-name="sign-up"] { padding: 105px 16px 20px; }
+  #sign-in-dialog .pages > [tab-name="sign-up"] .heading { padding-left: 32px; padding-right: 32px; }
+  #sign-in-dialog .pages > [tab-name="sign-up"] .heading::after { display: none; }
+  #sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .switchers::before,
+  #sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .switchers::after,
+  #sign-in-dialog .pages > [tab-name="sign-up"] .alert-info::after { display: none; }
+  #sign-in-dialog .pages > [tab-name="sign-up"] .heading h1 { font-size: 34px; }
+  #sign-in-dialog .pages > [tab-name="sign-up"] .alert-info { width: 100%; padding: 20px 15px 20px 60px; }
+  #sign-in-dialog .pages > [tab-name="sign-up"] .alert-info::before { left: 18px; width: 24px; }
+  #sign-in-dialog:has(.pages > [tab-name="sign-up"].active) > .switchers > div > div { margin: 0 20px; }
+  #sign-in-dialog:has(.pages > [tab-name="sign-up"].active)::before { left: -5px; }
+  #sign-in-dialog:has(.pages > [tab-name="sign-up"].active)::after { right: -5px; }
+}

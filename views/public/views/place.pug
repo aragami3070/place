@@ -44,20 +44,27 @@
                         .
                             (#[span], #[span])
             .ctn-row
-                .content#palette
-                    #menu-content-ctn
-                        .menu-section
-                            span.menu-heading Templates
-                            #templates-ctn Loading templates…
-                        .menu-section
-                            span.menu-heading Warps
-                            #warps-ctn Loading warps…
-                    #palette-content-ctn
-                        .overlay#sign-in-reminder
-                            span #[a#overlay-sign-in(data-place-trigger="openSignInDialog", href="javascript:void(0)") Sign in] or #[a#overlay-sign-up(data-place-trigger="openSignUpDialog", href="javascript:void(0)") sign up] to start placing!
-                        .overlay#placing-modal Placing…
-                        .overlay#place-timer: span
-                        .overlay#availability-loading-modal
+                .palette-frame
+                    .palette-snow(aria-hidden="true")
+                    .palette-lights(aria-hidden="true")
+                    .palette-sparkle.palette-sparkle-tl(aria-hidden="true") ✦
+                    .palette-sparkle.palette-sparkle-tr(aria-hidden="true") ✦
+                    .palette-sparkle.palette-sparkle-bl(aria-hidden="true") ✦
+                    .palette-sparkle.palette-sparkle-br(aria-hidden="true") ✦
+                    .content#palette
+                        #menu-content-ctn
+                            .menu-section
+                                span.menu-heading Templates
+                                #templates-ctn Loading templates…
+                            .menu-section
+                                span.menu-heading Warps
+                                #warps-ctn Loading warps…
+                        #palette-content-ctn
+                            .overlay#sign-in-reminder
+                                span #[a#overlay-sign-in(data-place-trigger="openSignInDialog", href="javascript:void(0)") Sign in] or #[a#overlay-sign-up(data-place-trigger="openSignUpDialog", href="javascript:void(0)") sign up] to start placing!
+                            .overlay#placing-modal Placing…
+                            .overlay#place-timer: span
+                            .overlay#availability-loading-modal
         canvas#place-canvas(height="100%", width="100%")
         #zoom-controller
             #camera-controller

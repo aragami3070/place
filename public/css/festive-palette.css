@@ -1,0 +1,93 @@
+/* Праздничная рамка палитры; декоративные слои не перехватывают нажатия. */
+#palette-ctn { bottom: 12px; }
+#palette-ctn > .ctn-row:last-child { padding-top: 24px; }
+#palette-ctn .palette-frame {
+  position: relative;
+  max-width: calc(100% - 24px);
+  min-width: min(580px, calc(100% - 24px));
+  box-sizing: border-box;
+  padding: 57px 18px 18px;
+  border: 3px solid #e8a93a;
+  border-radius: 3px;
+  background: #0f1e45;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+  pointer-events: auto;
+}
+.palette-snow {
+  position: absolute;
+  z-index: 4;
+  top: -27px;
+  left: -13px;
+  right: -13px;
+  height: 48px;
+  background: url('/img/palette-snow.svg?v=19') no-repeat center / 100% 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.palette-lights {
+  position: absolute;
+  z-index: 5;
+  top: 11px;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: url('/img/festive-lights.svg?v=17') repeat-x left top / 176px 35.2px;
+  pointer-events: none;
+}
+.palette-sparkle {
+  position: absolute;
+  z-index: 3;
+  color: #ffd26a;
+  font-size: 15px;
+  line-height: 1;
+  text-shadow: 5px 5px 0 #e8a93a;
+  pointer-events: none;
+}
+.palette-sparkle-tl { left: 2px; top: 2px; }
+.palette-sparkle-tr { right: 5px; top: 2px; }
+.palette-sparkle-bl { left: 2px; bottom: 2px; }
+.palette-sparkle-br { right: 5px; bottom: 2px; }
+#palette-ctn .palette-frame #palette {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #1c2c5a;
+  border-radius: 4px;
+  background: #0a1530;
+  box-shadow: none;
+  pointer-events: auto;
+}
+#palette-ctn .palette-frame:has(#palette.full-canvas) { display: none; }
+#palette-ctn .palette-frame #palette.full-canvas { display: none; }
+#palette-content-ctn {
+  margin: 0;
+  padding: 16px 18px;
+  min-height: 64px;
+  box-sizing: border-box;
+}
+#palette-content-ctn .colour-option {
+  width: 34px;
+  height: 34px;
+  margin: 4px;
+  border-radius: 2px;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.2);
+}
+#palette-content-ctn .colour-option.selected {
+  transform: none;
+  outline: 3px solid #ffc457;
+  box-shadow: 0 0 10px rgba(255, 193, 74, .8), inset 0 -4px 0 rgba(0,0,0,.2);
+}
+#palette .overlay {
+  color: #e8efff;
+  background: rgba(10, 21, 48, .91);
+  border-radius: 3px;
+}
+#palette .overlay a { color: #7fdbff; }
+#palette #menu-content-ctn { color: #e8efff; }
+@media (max-width: 600px) {
+  #palette-ctn { left: 4px; right: 4px; bottom: 4px; }
+  #palette-ctn .palette-frame { max-width: calc(100% - 16px); min-width: 0; width: calc(100% - 16px); padding: 52px 10px 10px; }
+  #palette-content-ctn { padding: 12px 14px; min-height: 56px; }
+  #palette-content-ctn .colour-option { width: 30px; height: 30px; }
+}

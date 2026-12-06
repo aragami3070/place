@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="44" viewBox="0 0 220 44">
+  <defs>
+    <filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="3"/></filter>
+    <g id="bulb">
+      <circle cx="0" cy="12" r="7" fill="currentColor" opacity=".55" filter="url(#glow)"/>
+      <g shape-rendering="crispEdges">
+        <path fill="#263d2e" d="M-3-2h6v2h2v3h-2v3h-6V3h-2V0h2z"/>
+        <path fill="#78916c" d="M-2 0h4v2h-4z"/>
+        <path fill="#a3ad87" d="M-2 3h4v2h-4z"/>
+        <path fill="#263d2e" d="M-3 5h6v2h2v2h2v6h-2v3H3v2h-6v-2h-2v-3h-2V9h2V7h2z"/>
+        <path fill="currentColor" d="M-3 7h6v2h2v6H3v3h-6v-3h-2V9h2z"/>
+        <path fill="#fff" opacity=".85" d="M-3 9h2v4h-2zM-1 7h3v2h-3z"/>
+        <path fill="#fff" opacity=".35" d="M2 14h2v2H2z"/>
+      </g>
+    </g>
+  </defs>
+  <!-- The stepped cable meets at the same height on both edges for seamless repetition. -->
+  <g shape-rendering="crispEdges">
+    <path fill="#1e372a" d="M0 3h20v2h20v2h20v2h20v2h60V9h20V7h20V5h20V3h20v3h-20v2h-20v2h-20v2h-20v2H80v-2H60v-2H40V8H20V6H0z"/>
+    <path fill="#71916b" d="M0 3h20v1H0zm20 2h20v1H20zm20 2h20v1H40zm20 2h20v1H60zm20 2h60v1H80zm60-2h20v1h-20zm20-2h20v1h-20zm20-2h20v1h-20zm20-2h20v1h-20z"/>
+  </g>
+  <path shape-rendering="crispEdges" fill="#704d32" stroke="#33291e" stroke-width="1" d="M1 0h5v9H1z"/>
+  <use href="#bulb" x="22" y="6" color="#ff6461"/>
+  <use href="#bulb" x="58" y="10" color="#ffd56a"/>
+  <use href="#bulb" x="92" y="13" color="#72e9a6"/>
+  <use href="#bulb" x="128" y="13" color="#79dff2"/>
+  <use href="#bulb" x="162" y="10" color="#ff728b"/>
+  <use href="#bulb" x="198" y="6" color="#ffd56a"/>
+</svg>

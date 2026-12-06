@@ -10,7 +10,7 @@ block dependencies
 - if(typeof isPoppedOut === "undefined") isPoppedOut = false;
 - var userAdmin = user ? user.admin : false, userMod = user ? user.moderator || userAdmin : false;
 - if(typeof needsHelp === "undefined") needsHelp = false;
-- var resourceVersion = "10"; // Increment this when you make a change to the HTML that absolutely requires CSS or JS refreshing
+- var resourceVersion = "18"; // Increment this when you make a change to the HTML that absolutely requires CSS or JS refreshing
 - css = resources.css.concat(css);
 - var bodyClasses = ["fixed-navbar"];
 - if (user) bodyClasses.push("signed-in");
@@ -75,6 +75,7 @@ html(lang="en")
     - css.unshift("/css/global.css")
     each item in [...new Set(css)]
       link(href=item + "?v=" + resourceVersion, rel="stylesheet")
+    link(href="/css/festive-nav.css?v=" + resourceVersion, rel="stylesheet")
     +getViewExtensions("head")
     // Shivs
     <!--[if lt IE 9]>
@@ -92,10 +93,8 @@ html(lang="en")
             span.icon-bar
             span.icon-bar
             span.icon-bar
-          a.navbar-brand(href="https://www.dynastic.co", style="margin-right: -5px")
-            img(src="https://assets.dynastic.co/brand/img/icon-46.png", height="20")
-          a.navbar-brand(href="/")
-            | #{config.siteName}
+          a.navbar-brand(href="/", aria-label=config.siteName)
+            img.festive-brand(src="/img/festive-brand.svg?v=" + resourceVersion, alt="")
             if config.debug
               span.label.label-danger.beta-label debug
         .collapse.navbar-collapse#navbar-collapse
@@ -126,8 +125,23 @@ html(lang="en")
               li#nav-auth-link
                 a.btn.btn-sm.btn-nav-auth-link(href=(path == "/" ? "javascript:void(0)" : `/#signup&redirectURL=${redirectURLPart}`), data-place-trigger="openAuthDialog") Get Started
             if needsHelp
-              +renderNavItem("Help", "javascript:void(0)", "question-circle", false)
+              +renderNavItem("Help", "javascript:void(0)", "question-circle")
             +getViewExtensions("nav_user_right")
+      .festive-flakes(aria-hidden="true")
+        span ✣
+        span ✦
+        span ❄
+        span ✣
+        span ✦
+        span ✣
+        span ❄
+        span ✦
+        span ✦
+        span ✣
+        span ✦
+        span ✣
+        span ✦
+      .festive-lights(aria-hidden="true")
     main
       // Content-insertion point
       block content

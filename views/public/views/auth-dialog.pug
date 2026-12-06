@@ -58,7 +58,7 @@
                         if config.maintenance.notice
                             p !{config.maintenance.notice}
 
-            div(tab-name="sign-in")
+            div.ny-login(tab-name="sign-in")
                 .heading
                     span.site #{config.siteName}
                     h1 Welcome back
@@ -72,12 +72,13 @@
                         input.form-control#inputUsername(type="text", autocomplete="username", placeholder="Username", name="username", required, autofocus, autocorrect="off", autocapitalize="off", spellcheck="false")
                         label.sr-only(for="inputPassword") Password
                         input.form-control#inputPassword(type="password", autocomplete="current-password", placeholder="Password", name="password", required)
-                        .checkbox
-                            label
+                        .ny-login-actions
+                            label.ny-login-keep
                                 input#inputKeepSignIn(type="checkbox", name="keepSignedIn", checked)
                                 span Keep me signed in
+                            button.ny-login-submit(type="submit") Sign in
                         .send-section
-                            button.btn.btn-popping(type="submit") Sign in
+                            - var hideOpenID = true
                             include social-buttons
                         if config.signInBanner
                             br

@@ -19,5 +19,5 @@ unless config.ldap && config.ldap.enabled
                 a.btn.btn-popping.btn-popping-alt.btn-oauth.btn-oauth-facebook(href="/auth/facebook", title="Sign in with Facebook"): span.fa.fa-facebook
             if config.oauth.microsoft.enabled
                 a.btn.btn-popping.btn-popping-alt.btn-oauth.btn-oauth-microsoft(href="/auth/microsoft", title="Sign in with Microsoft account"): span.fa.fa-windows
-if config.openid && config.openid.enabled
+if !hideOpenID && config.openid && config.openid.enabled
     a.btn.btn-popping.btn-popping-alt(href="/auth/openid") #{config.openid.buttonLabel || "Sign in with OpenID"}

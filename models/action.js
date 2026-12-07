@@ -50,4 +50,5 @@ ActionSchema.methods.getInfo = function() {
     })
 }
 
+ActionSchema.index({ performingUserID: 1, actionID: 1, date: -1 });
 module.exports = DataModelManager.registerModel("Action", ActionSchema);

@@ -2,36 +2,51 @@ const path = require("path");
 const fs = require("fs");
 const User = require("../models/user");
 
+async function buildTimerPayload(user, app) {
+    const seconds = await user.getPlaceSecondsRemaining(app);
+    const quota = await user.getPlaceStatus(app);
+    const payload = { canPlace: seconds <= 0, seconds: seconds };
+    if (quota) payload.quota = quota;
+    return payload;
+}
+
 exports.postAPIPixel = (req, res, next) => {
     if (fs.existsSync(path.join(__dirname, "../util/", "legit.js"))) {
         if (!req.pass) return res.status(403).json({ success: false, error: { message: "You cannot do that.", code: "unauthorized" } });
     }
-    function paintWithUser(user) {
-        if (!user.canPlace(req.place)) return res.status(429).json({ success: false, error: { message: "You cannot place yet.", code: "slow_down" } });
+    async function paintWithUser(user) {
+        if (!(await user.canPlace(req.place))) return res.status(429).json({ success: false, error: { message: "You cannot place yet.", code: "slow_down" } });
         if (!req.body.x || !req.body.y || !req.body.hex) return res.status(400).json({ success: false, error: { message: "You need to include all paramaters", code: "invalid_parameters" } });
         var x = Number.parseInt(req.body.x), y = Number.parseInt(req.body.y);
         if(Number.isNaN(x) || Number.isNaN(y)) return res.status(400).json({ success: false, error: { message: "Your coordinates were incorrectly formatted", code: "invalid_parameters" } });
         if (!user.canPlaceColour(req.body.hex, req.place)) return res.status(400).json({ success: false, error: { message: "You can't place that colour.", code: "disallowed_colour" } });
         var rgb = req.place.paintingManager.getColourRGB(req.body.hex);
-        req.place.paintingManager.doPaint(rgb, x, y, user).then((pixel) => {
-            return User.findById(user.id).then((user) => {
-                var seconds = user.getPlaceSecondsRemaining(req.place);
-                var countData = { canPlace: seconds <= 0, seconds: seconds };
-                return res.json({ success: true, timer: countData })
-            }).catch((err) => res.json({ success: true }));
-        }).catch((err) => {
+        try {
+            await req.place.paintingManager.doPaint(rgb, x, y, user);
+            try {
+                var refreshedUser = await User.findById(user.id);
+                var countData = await buildTimerPayload(refreshedUser, req.place);
+                return res.json({ success: true, timer: countData });
+            } catch (err) {
+                return res.json({ success: true });
+            }
+        } catch (err) {
             req.place.logger.capture(`Error placing pixel: ${err.message}`, { user: user });
-            res.status(500).json({ success: false, error: err })
-        });
+            return res.status(500).json({ success: false, error: err });
+        }
     }
-    paintWithUser(req.user);
+    paintWithUser(req.user).catch((err) => {
+        req.place.logger.capture(`Error checking place cooldown: ${err.message}`, { user: req.user });
+        res.status(500).json({ success: false, error: err });
+    });
 };
 
-exports.getAPITimer = (req, res, next) => {
-    function getTimerPayload(user) {
-        var seconds = user.getPlaceSecondsRemaining(req.place);
-        var countData = { canPlace: seconds <= 0, seconds: seconds };
-        return { success: true, timer: countData };
+exports.getAPITimer = async (req, res, next) => {
+    try {
+        var countData = await buildTimerPayload(req.user, req.place);
+        return res.json({ success: true, timer: countData });
+    } catch (err) {
+        req.place.logger.capture(`Error getting place timer: ${err.message}`, { user: req.user });
+        return res.status(500).json({ success: false, error: err });
     }
-    return res.json(getTimerPayload(req.user));
 };

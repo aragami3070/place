@@ -47,6 +47,60 @@
 .palette-sparkle-tr { right: 5px; top: 2px; }
 .palette-sparkle-bl { left: 2px; bottom: 2px; }
 .palette-sparkle-br { right: 5px; bottom: 2px; }
+#palette-ctn .palette-frame:has(#palette-quota.shown) {
+  padding-top: 52px;
+}
+#palette-quota {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border: 1px solid #2d4a8a;
+  border-radius: 4px;
+  background: #0a1530;
+  color: #dfe8ff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+#palette-quota.shown {
+  display: flex;
+  flex-wrap: wrap;
+}
+#palette-quota .quota-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1;
+}
+#palette-quota .quota-label {
+  color: #9aa7c4;
+  text-transform: uppercase;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: .04em;
+  font-weight: 700;
+}
+#palette-quota .quota-value {
+  color: #9fd8f5;
+  font-size: 13px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+#palette-quota .quota-value.is-low {
+  color: #ffcc4d;
+}
+#palette-quota .quota-value.is-empty {
+  color: #ff7b89;
+}
+#palette-quota .quota-sep {
+  color: #3b5fa0;
+  line-height: 1;
+  user-select: none;
+}
 #palette-ctn .palette-frame #palette {
   display: block;
   max-width: 100%;
@@ -88,6 +142,8 @@
 @media (max-width: 600px) {
   #palette-ctn { left: 4px; right: 4px; bottom: 4px; }
   #palette-ctn .palette-frame { max-width: calc(100% - 16px); min-width: 0; width: calc(100% - 16px); padding: 52px 10px 10px; }
+  #palette-ctn .palette-frame:has(#palette-quota.shown) { padding-top: 48px; }
+  #palette-quota { margin-bottom: 8px; padding: 5px 8px; gap: 8px; font-size: 12px; }
   #palette-content-ctn { padding: 12px 14px; min-height: 56px; }
   #palette-content-ctn .colour-option { width: 30px; height: 30px; }
 }

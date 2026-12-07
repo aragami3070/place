@@ -8,20 +8,26 @@ module.exports = {
     "secret": process.env.SECRET || "CHANGETHISDONTUSETHISITSINSECURE", // <------- ЗАДАЙ SECRET В .env, значение по умолчанию небезопасно
     "database": "mongodb://localhost/place",
     "port": 3000,
-    "boardSize": 1600, 
+    "boardSize": 1600,
     "onlyListenLocal": true,
     "trustProxyDepth": 1, // How many levels of proxy to trust for IP
     "debug": false,
     "googleAnalyticsTrackingID": "", // UA-XXXXXXXX-XX
     "host": process.env.HOST || "http://localhost:3000", // the publicly accessible URL of the site
     "placeTimeout": 60,
+    "placeCooldownStrategy": "quota", // "fixed" | "quota"
+    "placeQuota": {
+        "limit5h": 50,
+        "limitWeek": 300,
+        "minInterval": 3
+    },
     'enableChangelogs': true,
     'siteName': 'Place',
-    // "raven": "", 
-    // "publicRaven": "", 
+    // "raven": "",
+    // "publicRaven": "",
     // "bugsnag": "",
     'maintenance': {
-        'allowSignups': true, 
+        'allowSignups': true,
         'allowLogins': true,
         'notice': undefined
     },

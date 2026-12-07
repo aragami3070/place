@@ -6,6 +6,7 @@ const Pixel = require("./pixel");
 const Access = require("./access");
 const dataTables = require("mongoose-datatables");
 const TOSManager = require("../util/TOSManager");
+const PlaceCooldownStrategies = require("../util/PlaceCooldownStrategies");
 
 var UserSchema = new Schema({
     name: {
@@ -22,6 +23,14 @@ var UserSchema = new Schema({
         required: true
     },
     lastPlace: {
+        type: Date,
+        required: false
+    },
+    quota5hStart: {
+        type: Date,
+        required: false
+    },
+    quotaWeekStart: {
         type: Date,
         required: false
     },
@@ -301,34 +310,33 @@ UserSchema.methods.addPixel = function(colour, x, y, app, callback) {
     Pixel.addPixel(colour, x, y, this.id, app, (changed, error) => {
         if (changed === null) return callback(null, error);
         if (changed) {
-            user.lastPlace = new Date();
-            user.placeCount++;
-            user.save((err) => {
-                if (err) return callback(null, {
-                    message: "An unknown error occurred while trying to place that pixel."
+            Promise.resolve(PlaceCooldownStrategies.getStrategy(app).onPixelPlaced(user, app)).then(() => {
+                user.placeCount++;
+                user.save((err) => {
+                    if (err) return callback(null, {
+                        message: "An unknown error occurred while trying to place that pixel."
+                    });
+                    return callback(changed, null);
                 });
-                return callback(changed, null);
-            });
+            }).catch(() => callback(null, {
+                message: "An unknown error occurred while trying to place that pixel."
+            }));
         } else callback(changed, null);
     });
 }
 
 UserSchema.methods.getPlaceSecondsRemaining = function(app) {
-    if (this.admin) return 0;
-    if (this.lastPlace) {
-        let current = new Date().getTime();
-        let place = this.lastPlace.getTime();
-        // Seconds since last place
-        let diffSeconds = (current - place) / 1000;
-        // Seconds before can place again
-        let remainSeconds = Math.min(app.config.placeTimeout, Math.max(0, app.config.placeTimeout - diffSeconds));
-        return Math.ceil(remainSeconds);
-    }
-    return 0;
+    return Promise.resolve(PlaceCooldownStrategies.getStrategy(app).getSecondsRemaining(this, app));
 }
 
 UserSchema.methods.canPlace = function(app) {
-    return this.getPlaceSecondsRemaining(app) <= 0;
+    return Promise.resolve(PlaceCooldownStrategies.getStrategy(app).canPlace(this, app));
+}
+
+UserSchema.methods.getPlaceStatus = function(app) {
+    const strategy = PlaceCooldownStrategies.getStrategy(app);
+    if (typeof strategy.getStatus !== "function") return Promise.resolve(null);
+    return Promise.resolve(strategy.getStatus(this, app));
 }
 
 UserSchema.methods.findSimilarIPUsers = function() {

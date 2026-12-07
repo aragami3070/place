@@ -138,7 +138,7 @@ var actions = {
 
 var actionLogger = {
     log: function(app, actionID, performingUser, moderatingUser = null, info = null) {
-        Action({
+        return Action({
             actionID: actionID,
             performingUserID: performingUser.id,
             moderatingUserID: moderatingUser ? moderatingUser.id : null,

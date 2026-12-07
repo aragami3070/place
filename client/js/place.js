@@ -900,7 +900,34 @@ var place = {
         this.changePlaceTimerVisibility(false);
     },
 
+    updateQuotaDisplay: function(quota) {
+        var el = $("#palette-quota");
+        if (!el.length) return;
+        if (!quota || quota.strategy !== "quota") {
+            el.removeClass("shown").empty();
+            return;
+        }
+        el.empty().addClass("shown");
+        if (quota.unlimited) {
+            var item = $("<span>").addClass("quota-item").appendTo(el);
+            $("<span>").addClass("quota-label").text("Квота").appendTo(item);
+            $("<span>").addClass("quota-value").text("безлимит (админ)").appendTo(item);
+            return;
+        }
+        function addItem(label, rem, limit) {
+            var item = $("<span>").addClass("quota-item").appendTo(el);
+            $("<span>").addClass("quota-label").text(label).appendTo(item);
+            var val = $("<span>").addClass("quota-value").text(`${rem.toLocaleString()} / ${limit.toLocaleString()}`).appendTo(item);
+            if (rem <= 0) val.addClass("is-empty");
+            else if (rem / limit <= 0.2) val.addClass("is-low");
+        }
+        addItem("5ч:", quota.remaining5h, quota.limit5h);
+        $("<span>").addClass("quota-sep").text("•").appendTo(el);
+        addItem("Неделя:", quota.remainingWeek, quota.limitWeek);
+    },
+
     doTimer: function(data) {
+        this.updateQuotaDisplay(data && data.quota);
         this.changePlaceTimerVisibility(true);
         if(data.canPlace) return this.changePlaceTimerVisibility(false);
         this.deselectColour();
@@ -922,8 +949,18 @@ var place = {
         if(this.unlockTime && this.secondTimer && this.fullUnlockTime) {
             var time = Math.round(this.unlockTime - new Date().getTime() / 1000);
             if(time > 0) {
-                var minutes = ~~(time / 60), seconds = time - minutes * 60;
-                var formattedTime = `${minutes}:${padLeft(seconds.toString(), "0", 2)}`;
+                var days = Math.floor(time / 86400);
+                var hours = Math.floor((time % 86400) / 3600);
+                var minutes = Math.floor((time % 3600) / 60);
+                var seconds = time % 60;
+                var formattedTime;
+                if (days > 0) {
+                    formattedTime = `${days}д ${padLeft(hours.toString(), "0", 2)}ч ${padLeft(minutes.toString(), "0", 2)}м`;
+                } else if (hours > 0) {
+                    formattedTime = `${hours}ч ${padLeft(minutes.toString(), "0", 2)}м ${padLeft(seconds.toString(), "0", 2)}с`;
+                } else {
+                    formattedTime = `${minutes}:${padLeft(seconds.toString(), "0", 2)}`;
+                }
                 document.title = `[${formattedTime}] | ${this.originalTitle}`;
                 var shouldShowNotifyButton = !this.notificationHandler.canNotify() && this.notificationHandler.isAbleToRequestPermission();
                 $(this.placeTimer).children("span").html("Следующий пиксель через <strong>" + formattedTime + "</strong>." + (shouldShowNotifyButton ? " <a href=\"#\" id=\"notify-me\">Уведомить</a>." : ""));
@@ -936,6 +973,9 @@ var place = {
         this.secondTimer = null, this.unlockTime = null, this.fullUnlockTime = null;
         document.title = this.originalTitle;
         this.changePlaceTimerVisibility(false);
+        if ($("#palette-quota").hasClass("shown")) {
+            placeAjax.get("/api/timer").then((d) => this.updateQuotaDisplay(d.timer && d.timer.quota)).catch(() => {});
+        }
     },
 
     handleNotifyMeClick: function() {

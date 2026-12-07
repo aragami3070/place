@@ -14,6 +14,7 @@
                         h4 Вход через доменную учетку
                         if config.openid && config.openid.enabled
                             p: a.btn.btn-lg.btn-success(href="/auth/openid") #{config.openid.buttonLabel || "Войти через OpenID"}
+                            p: a(href="https://t.me/danilasar") Проблемы со входом?
                 else if !config.maintenance || config.maintenance.allowSignups
                     if config.oauth.dynastic && config.oauth.dynastic.enabled
                         h3 The best way to sign up

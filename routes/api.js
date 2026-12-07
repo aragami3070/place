@@ -212,6 +212,7 @@ function APIRouter(app) {
     // Admin APIs
 
     router.get("/admin/stats", app.modMiddleware, AdminActionsController.getAPIStats);
+    router.get("/admin/pixel-history", app.adminMiddleware, AdminActionsController.getPixelHistory);
     router.get("/admin/refresh_clients", app.adminMiddleware, AdminActionsController.apiRefreshClients);
     router.get("/admin/reload_config", app.adminMiddleware, AdminActionsController.apiReloadConfig);
     router.post("/admin/broadcast", app.adminMiddleware, AdminActionsController.apiBroadcastAlert);

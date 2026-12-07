@@ -1,6 +1,39 @@
 const User = require("../models/user");
 const Pixel = require("../models/pixel");
 const ActionLogger = require("../util/ActionLogger");
+const Action = require("../models/action");
+const { Transform, pipeline } = require("stream");
+
+exports.getPixelHistory = (req, res) => {
+    let first = true;
+    const json = new Transform({
+        writableObjectMode: true,
+        transform(action, encoding, callback) {
+            const event = {
+                x: action.info && action.info.x,
+                y: action.info && action.info.y,
+                colour: action.info && action.info.colour,
+                date: action.date
+            };
+            callback(null, (first ? "[" : ",") + JSON.stringify(event));
+            first = false;
+        },
+        flush(callback) {
+            callback(null, first ? "[]" : "]");
+        }
+    });
+    const cursor = Action.find({ actionID: "place" })
+        .select("info.x info.y info.colour date")
+        .sort({ date: 1, _id: 1 })
+        .lean()
+        .cursor();
+
+    res.attachment("pixel-history.json");
+    res.type("application/json");
+    pipeline(cursor, json, res, (err) => {
+        if (err && !req.aborted) req.place.reportError("Error exporting pixel history: " + err);
+    });
+};
 
 exports.getAPIStats = (req, res, next) => {
     var signups24h = null, pixelsPlaced24h = null, pixelsPerMin = null;

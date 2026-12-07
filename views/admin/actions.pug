@@ -4,4 +4,6 @@ block adminDependencies
     - jsSnippets = [`loadRecentActionsIntoContainer($("#actions-ctn"), null, ${modOnly})`];
 block adminContent
     h1.page-header #{title}
+    if user.admin && !modOnly
+        p: a.btn.btn-primary(href="/api/admin/pixel-history", download="pixel-history.json") Скачать историю пикселей
     #actions-ctn

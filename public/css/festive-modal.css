@@ -73,6 +73,10 @@
   background-image: var(--ny-red), linear-gradient(#e8a93a, #e8a93a);
   background-size: 48px 99px, 2px var(--ny-red-string);
 }
+#sign-in-dialog .pages > [tab-name="sign-up"] .heading::after {
+  height: 155px;
+  background-size: 48px 99px, 2px 59px;
+}
 @keyframes ornament-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
 @media (prefers-reduced-motion: reduce) {
   :is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .heading::before,

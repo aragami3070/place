@@ -1,0 +1,50 @@
+/* Общие новогодние токены и базовые компоненты (золотая кнопка). */
+:root {
+  --ny-u: 3px;
+  --ny-bg-panel: #0e1b40;
+  --ny-bg-seam: #0a1330;
+  --ny-border-inner: #2d4a8a;
+  --ny-red: #d62839;
+  --ny-red-light: #ff5a68;
+  --ny-red-dark: #8f1a28;
+  --ny-red-knot: #b81f33;
+  --ny-gold-top: #ffd45c;
+  --ny-gold-bottom: #f5a623;
+  --ny-gold-edge: #c47f12;
+  --ny-gold-text: #2a2000;
+  --ny-gold-accent: #ffcc4d;
+  --ny-gold-outline: #ffe08a;
+  --ny-ice: #7fd3f0;
+  --ny-ice-light: #bfeaff;
+  --ny-ice-text: #9fd8f5;
+  --ny-text-soft: #dfe8ff;
+  --ny-text-label: #cfd6e4;
+  --ny-text-hex-label: #9aa7c4;
+  --ny-text-muted: #7f93a8;
+  --ny-snow-0: #ffffff;
+  --ny-snow-1: #f6fbff;
+  --ny-snow-2: #e4f0fb;
+  --ny-snow-3: #b9d3ec;
+  --ny-snow-4: #8fb2d6;
+}
+
+.ny-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(var(--ny-gold-top), var(--ny-gold-bottom));
+  color: var(--ny-gold-text);
+  border: 0;
+  border-bottom: 3px solid var(--ny-gold-edge);
+  font-weight: 800;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .12s, border-bottom-width .12s, filter .12s;
+}
+
+.ny-btn-gold:hover,
+.ny-btn-gold:focus {
+  color: var(--ny-gold-text);
+  text-decoration: none;
+}

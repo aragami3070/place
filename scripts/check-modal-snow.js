@@ -4,11 +4,12 @@
 const fs = require('fs');
 const path = require('path');
 
+const { SCALE, SNOW_COLORS: colors, checkConnected, gridToSvg } = require('./lib/ny-pixel-svg');
+
 const root = path.resolve(__dirname, '..');
 const T = [3,4,5,6,6,7,7,8,8,9,9,9,9,9,9,8,8,7,7,6,6,5,5,4,4,5,5,6,7,7,8,8,9,9,10,10,11,11,11,11,10,10,9,9,8,8,7,7,6,6,5,5,5,6,6,6,5,5,4,4,3,3,2,2,1,1];
 const lumps = [[4,9,3],[16,23,4],[30,34,3],[38,44,3],[50,55,2],[58,61,2]];
-const W = T.length, H = 22, SCALE = 3;
-const colors = ['#ffffff', '#f6fbff', '#e4f0fb', '#b9d3ec', '#8fb2d6'];
+const W = T.length, H = 22;
 
 function makeGrid(right) {
   const grid = Array.from({length: H}, () => Array(W).fill(-1));
@@ -42,37 +43,8 @@ function makeGrid(right) {
   return right ? grid.map(row => row.slice().reverse()) : grid;
 }
 
-function checkConnected(grid, label) {
-  const occupied = [];
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (grid[y][x] !== -1) occupied.push([x,y]);
-  const seen = new Set();
-  const queue = [occupied[0]];
-  seen.add(occupied[0].join(','));
-  for (let i = 0; i < queue.length; i++) {
-    const [x,y] = queue[i];
-    for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-      const nx = x + dx, ny = y + dy, key = `${nx},${ny}`;
-      if (nx >= 0 && nx < W && ny >= 0 && ny < H && grid[ny][nx] !== -1 && !seen.has(key)) {
-        seen.add(key); queue.push([nx,ny]);
-      }
-    }
-  }
-  if (seen.size !== occupied.length) throw new Error(`${label}: disconnected pixels (${seen.size}/${occupied.length})`);
-  return occupied.length;
-}
-
 function svg(grid) {
-  const lines = [`<svg xmlns="http://www.w3.org/2000/svg" width="${W*SCALE}" height="${H*SCALE}" viewBox="0 0 ${W*SCALE} ${H*SCALE}" shape-rendering="crispEdges">`];
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W;) {
-      const color = grid[y][x];
-      let end = x + 1;
-      while (end < W && grid[y][end] === color) end++;
-      if (color !== -1) lines.push(`  <rect x="${x*SCALE}" y="${y*SCALE}" width="${(end-x)*SCALE}" height="${SCALE}" fill="${colors[color]}"/>`);
-      x = end;
-    }
-  }
-  return lines.concat('</svg>', '').join('\n');
+  return gridToSvg(grid, colors, SCALE);
 }
 
 function checkShape(left, right) {

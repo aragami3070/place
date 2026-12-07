@@ -1,0 +1,771 @@
+/* Новогоднее оформление карточки информации о пикселе (#pixel-data-ctn). */
+#pixel-data-ctn {
+  overflow: visible;
+}
+
+#pixel-data-ctn .pixel-data {
+  position: relative;
+  box-sizing: border-box;
+  padding: 9px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  color: #ffffff;
+}
+
+#pixel-data-ctn .pixel-data::before,
+#pixel-data-ctn .pixel-data::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Сброс старых правил place.css для прямых потомков .pixel-data */
+#pixel-data-ctn .pixel-data > .ny-card-shadow,
+#pixel-data-ctn .pixel-data > .ny-card-border,
+#pixel-data-ctn .pixel-data > .ny-decor {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+}
+
+/* Внешняя тень без обрезки clip-path */
+#pixel-data-ctn .ny-card-shadow {
+  position: absolute;
+  inset: 3px;
+  z-index: 0;
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+  pointer-events: none;
+}
+
+/* Рамка-леденец 9px (3u) со ступенчатыми углами 6px на сетке 3px */
+#pixel-data-ctn .ny-card-border {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(45deg, var(--ny-red) 0 6px, #ffffff 6px 12px);
+  clip-path: polygon(
+    6px 0, calc(100% - 6px) 0,
+    calc(100% - 6px) 3px, calc(100% - 3px) 3px,
+    calc(100% - 3px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px),
+    calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px),
+    calc(100% - 6px) 100%, 6px 100%,
+    6px calc(100% - 3px), 3px calc(100% - 3px),
+    3px calc(100% - 6px), 0 calc(100% - 6px),
+    0 6px, 3px 6px,
+    3px 3px, 6px 3px
+  );
+}
+
+/* Внутренняя непрозрачная панель со швом 3px + 1px линией */
+#pixel-data-ctn .ny-card-panel {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  background: var(--ny-bg-panel);
+  border: 3px solid var(--ny-bg-seam);
+  box-shadow: inset 0 0 0 1px var(--ny-border-inner);
+  padding: 18px 20px 36px;
+  overflow: visible;
+}
+
+/* Угловой пиксельный декор (u = 3px, поверх рамки, pointer-events: none) */
+#pixel-data-ctn .ny-decor {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Снег слева сверху: выступ 8px влево, 12px (4u) вверх, рукав вниз */
+#pixel-data-ctn .ny-decor-snow-tl {
+  top: -12px;
+  left: -4px;
+  width: 168px;
+  height: 54px;
+  background-image: url('/img/ny-card-snow-tl.svg?v=30');
+}
+
+/* Красный бант справа сверху: центр узла на правом верхнем углу рамки, выступ <= 12px */
+#pixel-data-ctn .ny-decor-bow-tr {
+  top: -10px;
+  right: -12px;
+  width: 39px;
+  height: 33px;
+  background-image: url('/img/ny-card-bow-tr.svg?v=30');
+}
+
+/* Нижние мини-сугробы с шаром (слева) и колокольчиком (справа), выступ 9px наружу */
+#pixel-data-ctn .ny-decor-corner-bl {
+  bottom: 0;
+  left: -9px;
+  width: 42px;
+  height: 39px;
+  background-image: url('/img/ny-card-corner-bl.svg?v=30');
+}
+
+#pixel-data-ctn .ny-decor-corner-br {
+  bottom: 0;
+  right: -9px;
+  width: 42px;
+  height: 39px;
+  background-image: url('/img/ny-card-corner-br.svg?v=30');
+}
+
+/* 2. Шапка карточки */
+#pixel-data-ctn .summary {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+#pixel-data-ctn .summary::after {
+  display: none;
+}
+
+#pixel-data-ctn .summary > .intro {
+  display: block;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ny-text-soft);
+}
+
+#pixel-data-ctn .summary > .contents {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+#pixel-data-ctn .summary > .contents > .user-summary {
+  float: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 0;
+}
+
+#pixel-data-ctn .summary .username-container {
+  display: block;
+  max-width: 100%;
+  margin-top: 4px;
+}
+
+#pixel-data-ctn .summary .username-text-ctn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+}
+
+#pixel-data-ctn .summary .username-container .username {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+#pixel-data-ctn .summary .username-container .username[href]:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+#pixel-data-ctn .summary .username-container .username.deleted-account {
+  color: #b5c4e2;
+  font-style: italic;
+}
+
+#pixel-data-ctn .summary .username-container #user-actions-dropdown-ctn {
+  display: inline-flex;
+  flex: none;
+}
+
+#pixel-data-ctn .summary .username-container #user-actions-dropdown-ctn:empty {
+  display: none;
+}
+
+/* Бейджи */
+#pixel-data-ctn .summary .rank-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#pixel-data-ctn .summary .rank-container:empty {
+  display: none;
+  margin-top: 0;
+}
+
+#pixel-data-ctn .summary .rank-container .badge-label {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  margin: 0;
+  top: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-radius: 0;
+  background: #1c2c5a;
+  border: 2px solid #3b5fa0;
+  color: #cfe0ff;
+  clip-path: polygon(
+    3px 0, calc(100% - 3px) 0,
+    calc(100% - 3px) 3px, 100% 3px,
+    100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 3px) 100%, 3px 100%,
+    3px calc(100% - 3px), 0 calc(100% - 3px),
+    0 3px, 3px 3px
+  );
+}
+
+#pixel-data-ctn .summary .rank-container .badge-label.label-danger {
+  background: var(--ny-red-dark);
+  border-color: #c43a3a;
+  color: #ffffff;
+}
+
+#pixel-data-ctn .summary .rank-container .badge-label.label-warning {
+  background: #e0a030;
+  border-color: var(--ny-gold-accent);
+  color: #3a2500;
+}
+
+/* Время */
+#pixel-data-ctn .summary .user-summary > time {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ny-text-muted);
+}
+
+/* Координаты X / Y */
+#pixel-data-ctn .summary > .contents > .pixel-coordinates {
+  float: none;
+  flex: 0 0 auto;
+  width: 110px;
+  padding-top: 6px;
+}
+
+#pixel-data-ctn .pixel-coordinates > .contents {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#pixel-data-ctn .pixel-coordinates .field {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 8px;
+}
+
+#pixel-data-ctn .pixel-coordinates .field::after {
+  display: none;
+}
+
+#pixel-data-ctn .pixel-coordinates .field > .title {
+  float: none;
+  top: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--ny-text-soft);
+}
+
+#pixel-data-ctn .pixel-coordinates .field > .title::after {
+  content: ':';
+}
+
+#pixel-data-ctn .pixel-coordinates .field > .value {
+  float: none;
+  margin-left: 0;
+  font-size: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: #ffffff;
+}
+
+/* 3. Разделители со снежинками */
+#pixel-data-ctn .ny-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 21px;
+  margin: 14px 0;
+  pointer-events: none;
+}
+
+#pixel-data-ctn .ny-divider::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--ny-ice);
+  box-shadow: 0 0 8px rgba(127, 211, 240, .55);
+}
+
+#pixel-data-ctn .ny-divider-flake {
+  position: relative;
+  z-index: 1;
+  width: 21px;
+  height: 21px;
+  flex: none;
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 4px rgba(160, 230, 255, .6));
+  animation: ny-flake-twinkle 3s ease-in-out infinite;
+}
+
+#pixel-data-ctn .ny-divider-flake:last-of-type {
+  animation-delay: -1.5s;
+}
+
+#pixel-data-ctn .ny-divider-flake--sm {
+  display: none;
+}
+
+#pixel-data-ctn .ny-divider--stats:has(+ .user-info[style*="display: none"]),
+#pixel-data-ctn .ny-divider--stats:has(+ .user-info:empty) {
+  display: none;
+}
+
+@keyframes ny-flake-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pixel-data-ctn .ny-divider-flake {
+    animation: none;
+  }
+}
+
+/* 4. Строка HEX + Use */
+#pixel-data-ctn .pixel-colour {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+#pixel-data-ctn .pixel-colour::before,
+#pixel-data-ctn .pixel-colour::after {
+  display: none;
+}
+
+#pixel-data-ctn .pixel-colour > .left.field.colour-info {
+  display: flex;
+  align-items: center;
+  float: none;
+  top: 0;
+  margin: 0;
+  width: auto !important;
+  max-width: none !important;
+  overflow: visible;
+}
+
+#pixel-data-ctn .pixel-colour > .left.field.colour-info::after {
+  display: none;
+}
+
+#pixel-data-ctn .pixel-colour > .left .title {
+  float: none;
+  position: static;
+  top: 0 !important;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ny-text-hex-label);
+}
+
+#pixel-data-ctn .pixel-colour > .left .value {
+  display: inline-flex;
+  align-items: center;
+  float: none;
+  margin-left: 12px;
+  max-width: none;
+  line-height: 1;
+  color: #ffffff;
+}
+
+#pixel-data-ctn #pixel-colour-code {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+#pixel-data-ctn #pixel-colour-preview {
+  width: 20px;
+  height: 20px;
+  margin-left: 10px;
+  position: static;
+  top: 0;
+  border-radius: 0;
+  flex: none;
+  box-sizing: border-box;
+  border: 2px solid #cfe0ff;
+  box-shadow: inset 0 0 0 1px var(--ny-bg-seam);
+}
+
+#pixel-data-ctn .pixel-colour > .right {
+  float: none;
+  height: auto;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  flex: none;
+}
+
+#pixel-data-ctn .pixel-colour:not(.allow-use) .ny-tag-wrap {
+  display: none;
+}
+
+/* Обёртка подарочной бирки для тени, верёвочки и focus-visible */
+#pixel-data-ctn .ny-tag-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .35));
+  transition: filter .12s;
+}
+
+#pixel-data-ctn .ny-tag-wrap:hover {
+  filter: drop-shadow(0 0 10px rgba(255, 200, 60, .65));
+}
+
+#pixel-data-ctn .ny-tag-wrap:has(#pixel-use-colour-btn:focus-visible) {
+  outline: 2px dashed var(--ny-gold-outline);
+  outline-offset: 3px;
+}
+
+/* Бежевая верёвочка 2px #e8d8a8 влево-вверх двумя ступенями (~12px наружу) */
+#pixel-data-ctn .ny-tag-wrap::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  width: 27px;
+  height: 14px;
+  z-index: 3;
+  pointer-events: none;
+  image-rendering: pixelated;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27' height='14' viewBox='0 0 27 14' shape-rendering='crispEdges'%3E%3Crect x='14' y='10' width='13' height='2' fill='%23e8d8a8'/%3E%3Crect x='12' y='6' width='4' height='6' fill='%23e8d8a8'/%3E%3Crect x='6' y='6' width='8' height='2' fill='%23e8d8a8'/%3E%3Crect x='4' y='2' width='4' height='6' fill='%23e8d8a8'/%3E%3Crect x='0' y='2' width='6' height='2' fill='%23e8d8a8'/%3E%3C/svg%3E") no-repeat left top / 27px 14px;
+}
+
+/* Модификатор золотой кнопки в форме подарочного ярлыка */
+#pixel-data-ctn #pixel-use-colour-btn.ny-btn-gold--tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 102px;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 12px 0 27px !important;
+  margin: 0;
+  border: 0;
+  border-bottom: 3px solid var(--ny-gold-edge);
+  border-radius: 0;
+  background: linear-gradient(var(--ny-gold-top), var(--ny-gold-bottom)) !important;
+  box-shadow: none !important;
+  color: var(--ny-gold-text);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: transform .12s, border-bottom-width .12s;
+  clip-path: polygon(
+    12px 0, 100% 0, 100% 100%, 12px 100%,
+    12px calc(100% - 3px), 9px calc(100% - 3px),
+    9px calc(100% - 6px), 6px calc(100% - 6px),
+    6px calc(100% - 9px), 3px calc(100% - 9px),
+    3px calc(100% - 12px), 0 calc(100% - 12px),
+    0 12px, 3px 12px,
+    3px 9px, 6px 9px,
+    6px 6px, 9px 6px,
+    9px 3px, 12px 3px
+  );
+}
+
+/* Дырочка бирки Ø 6px (#0e1b40) с кольцом 3px (#c47f12) на 15px от левого края */
+#pixel-data-ctn #pixel-use-colour-btn.ny-btn-gold--tag::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  background: var(--ny-bg-panel);
+  border: 3px solid var(--ny-gold-edge);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Пиксельная стрелка 5x5u (15x15px) */
+#pixel-data-ctn #pixel-use-colour-btn.ny-btn-gold--tag::after {
+  content: '';
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  top: 0;
+  flex: none;
+  image-rendering: pixelated;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 15 15' shape-rendering='crispEdges'%3E%3Crect x='0' y='6' width='15' height='3' fill='%232a2000'/%3E%3Crect x='6' y='0' width='3' height='3' fill='%232a2000'/%3E%3Crect x='9' y='3' width='3' height='3' fill='%232a2000'/%3E%3Crect x='9' y='9' width='3' height='3' fill='%232a2000'/%3E%3Crect x='6' y='12' width='3' height='3' fill='%232a2000'/%3E%3C/svg%3E") no-repeat center / 15px 15px;
+  animation: none !important;
+}
+
+#pixel-data-ctn #pixel-use-colour-btn.ny-btn-gold--tag:hover {
+  transform: translateY(-2px);
+  color: var(--ny-gold-text);
+}
+
+#pixel-data-ctn #pixel-use-colour-btn.ny-btn-gold--tag:active {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+}
+
+#pixel-data-ctn #pixel-use-colour-btn.ny-btn-gold--tag:focus-visible {
+  outline: none;
+}
+
+/* 5. Блок статистики */
+#pixel-data-ctn .user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+#pixel-data-ctn .user-info:empty {
+  display: none;
+}
+
+#pixel-data-ctn .user-info > .field {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+#pixel-data-ctn .user-info > .field::after {
+  display: none;
+}
+
+#pixel-data-ctn .user-info > .field > .title {
+  float: none;
+  position: static;
+  top: 0;
+  flex: 0 1 auto;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--ny-text-label);
+}
+
+#pixel-data-ctn .user-info > .field > .value {
+  float: none;
+  margin-left: 0;
+  flex: 0 0 auto;
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ny-ice-text);
+  text-shadow: 0 0 8px rgba(120, 200, 255, .35);
+}
+
+#pixel-data-ctn .user-info > .field > .value > div {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+#pixel-data-ctn .user-info > .field > .value > div:has(a)::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  flex: none;
+  image-rendering: pixelated;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Crect x='3' y='0' width='3' height='9' fill='%23ffcc4d'/%3E%3Crect x='0' y='3' width='9' height='3' fill='%23ffcc4d'/%3E%3C/svg%3E") no-repeat center / 9px 9px;
+}
+
+#pixel-data-ctn .user-info > .field > .value a {
+  color: var(--ny-ice-text);
+  text-decoration: none;
+}
+
+#pixel-data-ctn .user-info > .field > .value a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+#pixel-data-ctn .user-info .secondary-info {
+  color: var(--ny-ice-text);
+  opacity: .85;
+}
+
+/* 11. Адаптив < 480px */
+@media (max-width: 479px) {
+  #pixel-data-ctn {
+    max-width: calc(100vw - 24px);
+  }
+
+  #pixel-data-ctn .pixel-data {
+    min-width: 0;
+    width: min(360px, calc(100vw - 24px));
+    max-width: 100%;
+    padding: 6px;
+  }
+
+  #pixel-data-ctn .ny-card-panel {
+    padding: 14px 14px 16px;
+  }
+
+  #pixel-data-ctn .ny-decor-snow-tl {
+    top: -12px;
+    left: -4px;
+    width: 144px;
+    height: 48px;
+  }
+
+  #pixel-data-ctn .ny-decor-bow-tr {
+    top: -9px;
+    right: -9px;
+    width: 33px;
+    height: 24px;
+    background-image: url('/img/ny-card-bow-tr-sm.svg?v=30');
+  }
+
+  #pixel-data-ctn .ny-decor-corner-bl,
+  #pixel-data-ctn .ny-decor-corner-br {
+    display: none;
+  }
+
+  #pixel-data-ctn .summary > .intro {
+    font-size: 13px;
+  }
+
+  #pixel-data-ctn .summary .username-container .username {
+    font-size: 26px;
+  }
+
+  #pixel-data-ctn .summary .user-summary > time {
+    font-size: 11px;
+  }
+
+  #pixel-data-ctn .summary > .contents > .pixel-coordinates {
+    width: 92px;
+    padding-top: 4px;
+  }
+
+  #pixel-data-ctn .pixel-coordinates .field > .title,
+  #pixel-data-ctn .pixel-coordinates .field > .value {
+    font-size: 16px;
+  }
+
+  #pixel-data-ctn .ny-divider {
+    height: 15px;
+    margin: 12px 0;
+  }
+
+  #pixel-data-ctn .ny-divider::before {
+    left: 7px;
+    right: 7px;
+  }
+
+  #pixel-data-ctn .ny-divider-flake--lg {
+    display: none;
+  }
+
+  #pixel-data-ctn .ny-divider-flake--sm {
+    display: block;
+    width: 15px;
+    height: 15px;
+  }
+
+  #pixel-data-ctn .pixel-colour {
+    flex-wrap: wrap;
+    min-height: 40px;
+  }
+
+  #pixel-data-ctn .pixel-colour > .left .title {
+    font-size: 12px;
+  }
+
+  #pixel-data-ctn #pixel-colour-code {
+    font-size: 16px;
+  }
+
+  #pixel-data-ctn #pixel-colour-preview {
+    width: 18px;
+    height: 18px;
+    margin-left: 8px;
+  }
+
+  #pixel-data-ctn #pixel-use-colour-btn.ny-btn-gold--tag {
+    min-width: 92px;
+    font-size: 14px;
+    padding: 0 10px 0 24px !important;
+  }
+
+  #pixel-data-ctn .user-info > .field > .title {
+    font-size: 12px;
+  }
+
+  #pixel-data-ctn .user-info > .field > .value {
+    font-size: 14px;
+  }
+}

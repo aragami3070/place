@@ -1,6 +1,8 @@
 /* Общие декоративные слои новогоднего диалога. Подключать селектором диалога. */
-.dialog-ctn:has(#sign-in-dialog :is([tab-name="sign-up"], [tab-name="sign-in"]).active) { background: rgba(5, 10, 30, .75); }
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) {
+.dialog-ctn:has(#sign-in-dialog :is([tab-name="sign-up"], [tab-name="sign-in"]).active),
+.dialog-ctn:has(#help-dialog) { background: rgba(5, 10, 30, .75); }
+
+:is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog) {
   max-width: 580px;
   border: 2px solid #5878b8;
   border-radius: 6px;
@@ -8,17 +10,19 @@
   box-shadow: 0 12px 40px rgba(0,0,0,.5);
   overflow: visible;
   color: #fff;
-}
-/* Переиспользуемые ресурсы и размеры декоративного слоя модалки. */
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) {
   --ny-snow: url('/img/ny-modal-snow.svg?v=23');
   --ny-lights: url('/img/ny-modal-lights.svg?v=25');
   --ny-gold: url('/img/ny-modal-gold.svg?v=22');
   --ny-red: url('/img/ny-modal-red.svg?v=22');
   --ny-decor-width: 34%;
+  --ny-gold-height: 180px;
+  --ny-gold-string: 84px;
+  --ny-red-height: 215px;
+  --ny-red-string: 119px;
 }
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active)::before,
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active)::after {
+
+:is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog)::before,
+:is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog)::after {
   content: '';
   position: absolute;
   z-index: 2;
@@ -31,37 +35,54 @@
   background-repeat: no-repeat;
   image-rendering: pixelated;
 }
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active)::before { left: -12px; width: 255px; background-position: 89px 31px; transform: scaleX(-1); }
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active)::after { right: -12px; width: 255px; background-position: 89px 31px; }
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .pages::before,
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .pages::after {
+:is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog)::before { left: -12px; width: 255px; background-position: 89px 31px; transform: scaleX(-1); }
+:is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog)::after { right: -12px; width: 255px; background-position: 89px 31px; }
+
+:is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog) > .pages::before,
+:is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog) > .pages::after {
   content: ''; position: absolute; z-index: 3; top: -35px; width: 198px; height: 66px;
   pointer-events: none; background: var(--ny-snow) no-repeat center / 198px 66px;
   image-rendering: pixelated;
 }
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .pages::before { left: -14px; }
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .pages::after { right: -14px; background-image: url('/img/ny-modal-snow-right.svg?v=23'); }
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .close {
+:is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog) > .pages::before { left: -14px; }
+:is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog) > .pages::after { right: -14px; background-image: url('/img/ny-modal-snow-right.svg?v=23'); }
+
+:is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog) > .close {
   top: 17px; right: 16px; z-index: 4; width: 34px; height: 34px;
   color: #ffcc4d; opacity: 1; font-size: 30px; font-weight: 700; line-height: 34px; text-shadow: none;
 }
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .close:hover { color: #ffe08a; text-shadow: 0 0 8px rgba(255,200,80,.6); }
+:is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog) > .close:hover { color: #ffe08a; text-shadow: 0 0 8px rgba(255,200,80,.6); }
+:is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog) > .close:focus-visible { outline: 2px dashed #ffe08a; outline-offset: 2px; }
+
 #sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) { padding: 130px 24px 25px; text-align: center; }
-#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) .heading { padding-left: 0; padding-right: 0; }
-@media (min-width: 560px) { #sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) .heading h1 { white-space: nowrap; } }
-#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) .heading::before,
-#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) .heading::after {
-  content: ''; position: absolute; z-index: 1; top: -2px; width: 48px; height: 180px; pointer-events: none;
-  background: var(--ny-gold) no-repeat center bottom / 48px 99px, linear-gradient(#e8a93a, #e8a93a) center top / 2px 84px no-repeat; image-rendering: pixelated;
+
+:is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .heading { padding-left: 0; padding-right: 0; }
+@media (min-width: 560px) {
+  :is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .heading h1 { white-space: nowrap; }
+}
+
+:is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .heading::before,
+:is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .heading::after {
+  content: ''; position: absolute; z-index: 1; top: -2px; width: 48px; height: var(--ny-gold-height); pointer-events: none;
+  background: var(--ny-gold) no-repeat center bottom / 48px 99px, linear-gradient(#e8a93a, #e8a93a) center top / 2px var(--ny-gold-string) no-repeat; image-rendering: pixelated;
   transform-origin: top center; animation: ornament-sway 4.5s ease-in-out infinite alternate;
 }
-#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) .heading::before { left: 2px; }
-#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) .heading::after { left: 46px; height: 215px; background-image: var(--ny-red), linear-gradient(#e8a93a, #e8a93a); background-size: 48px 99px, 2px 119px; }
+:is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .heading::before { left: 2px; }
+:is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .heading::after {
+  left: 46px; height: var(--ny-red-height);
+  background-image: var(--ny-red), linear-gradient(#e8a93a, #e8a93a);
+  background-size: 48px 99px, 2px var(--ny-red-string);
+}
 @keyframes ornament-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
-@media (prefers-reduced-motion: reduce) { #sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) .heading::before, #sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) .heading::after { animation: none; } }
-#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) .heading .site { color: #8793b5; font-size: 15px; letter-spacing: .15em; }
-#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) .heading h1 { color: #fff; font-size: 44px; font-weight: 300; line-height: 1.1; }
-#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) .subhead { color: #a9dcf0; font-size: 18px; letter-spacing: 0; text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) {
+  :is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .heading::before,
+  :is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .heading::after { animation: none; }
+}
+
+:is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .heading .site { color: #8793b5; font-size: 15px; letter-spacing: .15em; }
+:is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .heading h1 { color: #fff; font-size: 44px; font-weight: 300; line-height: 1.1; }
+:is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .subhead { color: #a9dcf0; font-size: 18px; letter-spacing: 0; text-wrap: balance; }
+
 #sign-in-dialog .pages > [tab-name="sign-up"] .alert-info {
   position: relative;
   width: 78%;
@@ -95,14 +116,23 @@
 #sign-in-dialog .pages > [tab-name="sign-up"] .alert-info a[href="/auth/openid"]:focus-visible,
 #sign-in-dialog .ny-login .ny-login-openid:focus-visible { outline: 3px dotted #ffe08a; outline-offset: 3px; }
 #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .switchers > div > div { margin: 0 48px; padding: 20px 0 24px; border-color: #24356a; }
+
+/* Угловые снежинки в нижней части модалок */
 #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .switchers::before,
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .switchers::after {
+#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .switchers::after,
+#help-dialog > .dialog-footer::before,
+#help-dialog > .dialog-footer::after {
   content: '❄'; position: absolute; bottom: 12px; color: #e8f7ff; font-size: 27px; line-height: 1; pointer-events: none;
 }
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .switchers::before { left: 10px; }
-#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .switchers::after { right: 10px; }
+#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .switchers::before,
+#help-dialog > .dialog-footer::before { left: 10px; }
+#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .switchers::after,
+#help-dialog > .dialog-footer::after { right: 10px; }
+
 #sign-in-dialog .pages > [tab-name="sign-up"] .alert-info::after,
-#sign-in-dialog .ny-login::after { content: '✦'; position: absolute; right: -35px; bottom: 12px; color: #ffcc4d; pointer-events: none; }
+#sign-in-dialog .ny-login::after,
+#help-dialog .pages > [tab-name="help"]::after { content: '✦'; position: absolute; right: -35px; bottom: 12px; color: #ffcc4d; pointer-events: none; }
+
 #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) .switchers .headline { color: #8793b5; font-size: 14px; }
 #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) .switchers .action-label { color: #fff; font-size: 20px; }
 #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) .switchers .call-to-action a { color: #6fd3f5; background: transparent; box-shadow: none; text-transform: uppercase; font-size: 18px; }
@@ -113,14 +143,14 @@
   #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .pages { overflow: visible; }
 }
 @media (max-width: 559px) {
-  #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active)::before,
-  #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active)::after { width: 170px; top: -22px; background-size: 140px 82px; background-position: 50px 20px; }
-  #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .pages::before,
-  #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .pages::after { width: 132px; height: 44px; top: -24px; background-size: 132px 44px; }
-  #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .pages::before { left: -8px; }
-  #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .pages::after { right: -8px; }
-  #sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) .heading::before,
-  #sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) .heading::after { transform-origin: top center; }
+  :is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog)::before,
+  :is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog)::after { width: 170px; top: -22px; background-size: 140px 82px; background-position: 50px 20px; }
+  :is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog) > .pages::before,
+  :is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog) > .pages::after { width: 132px; height: 44px; top: -24px; background-size: 132px 44px; }
+  :is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog) > .pages::before { left: -8px; }
+  :is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog) > .pages::after { right: -8px; }
+  :is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .heading::before,
+  :is(#sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]), #help-dialog .pages > [tab-name="help"]) .heading::after { transform-origin: top center; }
 }
 @media (max-width: 480px) {
   #sign-in-dialog .pages > :is([tab-name="sign-up"], [tab-name="sign-in"]) { padding: 105px 16px 20px; }
@@ -133,8 +163,8 @@
   #sign-in-dialog .pages > [tab-name="sign-up"] .alert-info { width: 100%; padding: 20px 15px 20px 60px; }
   #sign-in-dialog .pages > [tab-name="sign-up"] .alert-info::before { left: 18px; width: 24px; }
   #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .switchers > div > div { margin: 0 20px; }
-  #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active)::before { left: -5px; }
-  #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active)::after { right: -5px; }
+  :is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog)::before { left: -5px; }
+  :is(#sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active), #help-dialog)::after { right: -5px; }
 }
 
 /* Содержимое входа; оформление оболочки и кнопки OpenID общее с регистрацией. */
@@ -157,9 +187,12 @@
 .ny-login-keep input { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 2px solid #3b5fa0; border-radius: 3px; background: #0b1636; cursor: pointer; }
 .ny-login-keep input:checked { border: 0; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffcc4d' d='M3 0h6v3h3V0h6v3h-3v3H9V3H3z'/%3E%3Cpath fill='%23c43a3a' d='M0 6h24v15H0z'/%3E%3Cpath fill='%23ffcc4d' d='M9 6h6v15H9z'/%3E%3Cpath fill='%23721d29' d='M0 21h24v3H0z'/%3E%3C/svg%3E") center / 24px 24px no-repeat; }
 .ny-login-keep input:focus-visible { outline: 2px dotted #ffcc4d; outline-offset: 3px; }
-.ny-login-submit { min-width: 100px; height: 40px; padding: 0 12px; border: 2px solid #3b5fa0; border-radius: 4px; background: transparent; color: #fff; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
-.ny-login-submit:hover, .ny-login-submit:focus-visible { border-color: #6fd3f5; color: #9fe8ff; box-shadow: 0 0 8px rgba(111,211,245,.4); }
-.ny-login-submit:active { transform: translateY(1px); }
+.ny-login-submit,
+#help-dialog .dialog-footer .btn { min-width: 100px; height: 40px; padding: 0 12px; border: 2px solid #3b5fa0; border-radius: 4px; background: transparent; color: #fff; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; transition: border-color .12s, color .12s, box-shadow .12s, transform .12s; }
+.ny-login-submit:hover, .ny-login-submit:focus-visible,
+#help-dialog .dialog-footer .btn:hover, #help-dialog .dialog-footer .btn:focus-visible { border-color: #6fd3f5; color: #9fe8ff; box-shadow: 0 0 8px rgba(111,211,245,.4); }
+.ny-login-submit:active,
+#help-dialog .dialog-footer .btn:active { transform: translateY(1px); }
 .ny-login-submit:disabled { opacity: .6; pointer-events: none; }
 .ny-login-hint { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; color: #7f93c4; font-size: 14px; line-height: 1.3; text-align: left; }
 .ny-login-hint svg { flex: none; }
@@ -174,4 +207,392 @@
 @media (max-width: 370px) {
   .ny-login-actions { flex-wrap: wrap; }
   .ny-login-submit { width: 100%; }
+}
+
+/* =========================================================================
+   Модалка «Get Help» (#help-dialog): укороченные нити шаров, прокручиваемая
+   панель со скроллбаром-леденцом, золотые клавиши и подвал с кнопкой Close.
+   ========================================================================= */
+.dialog-ctn:has(#help-dialog) {
+  overflow: hidden;
+  padding: 36px 12px 12px;
+}
+
+.dialog-ctn.show > #help-dialog {
+  display: flex;
+  flex-direction: column;
+}
+
+#help-dialog {
+  max-height: max(420px, calc(100vh - 48px));
+  box-sizing: border-box;
+}
+
+#help-dialog > .pages {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+#help-dialog > .pages > [tab-name="help"] {
+  --ny-gold-height: 111px;
+  --ny-gold-string: 14px;
+  --ny-red-height: 135px;
+  --ny-red-string: 38px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 100px 28px 0;
+  text-align: center;
+}
+
+#help-dialog > .pages > [tab-name="help"]::after {
+  right: 12px;
+  top: 108px;
+  bottom: auto;
+  z-index: 1;
+}
+
+#help-dialog > .pages > [tab-name="help"] > .heading {
+  flex: 0 0 auto;
+  margin-bottom: 20px;
+}
+
+#help-dialog > .pages > [tab-name="help"] > .heading .subhead {
+  margin-bottom: 0;
+}
+
+/* 3. Прокручиваемая панель */
+#help-dialog .content {
+  flex: 1 1 auto;
+  min-height: 200px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  padding: 20px 24px;
+  border: 2px solid #1c2c5a;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #2d4a8a;
+  background:
+    linear-gradient(#0a1530 30%, rgba(10, 21, 48, 0)) center top / 100% 24px no-repeat local,
+    linear-gradient(rgba(10, 21, 48, 0), #0a1530 70%) center bottom / 100% 24px no-repeat local,
+    linear-gradient(rgba(0, 0, 0, .35), transparent) center top / 100% 12px no-repeat scroll,
+    linear-gradient(transparent, rgba(0, 0, 0, .35)) center bottom / 100% 12px no-repeat scroll,
+    #0a1530;
+  text-align: left;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#help-dialog .content:focus-visible {
+  outline: 2px dashed #ffe08a;
+  outline-offset: 2px;
+}
+
+#help-dialog .content h3 {
+  margin: 22px 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #e8b95a;
+}
+
+#help-dialog .content h3:first-child {
+  margin-top: 0;
+}
+
+#help-dialog .content p {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #e6edff;
+}
+
+#help-dialog .content p:last-child {
+  margin-bottom: 0;
+}
+
+#help-dialog .content strong,
+#help-dialog .content b {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+#help-dialog .content a {
+  color: #6fd3f5;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#help-dialog .content a:hover {
+  color: #b8ecff;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+#help-dialog .content a:focus-visible {
+  outline: 2px dashed #ffe08a;
+  outline-offset: 2px;
+}
+
+/* 4. Клавиши (keycaps) */
+#help-dialog .ny-help-keys {
+  list-style: none;
+  margin: 10px 0 4px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#help-dialog .ny-help-keys li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+#help-dialog .ny-key-col {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 92px;
+}
+
+#help-dialog .ny-key-sep {
+  margin: 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #7f93c4;
+  pointer-events: none;
+  user-select: none;
+}
+
+#help-dialog .ny-help-keys kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  color: #3a2500;
+  background: #f5c04a;
+  border: 0;
+  border-top: 2px solid #ffe08a;
+  border-bottom: 3px solid #b8791a;
+  border-right: 1px solid #c98a12;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: none;
+  user-select: none;
+  clip-path: polygon(
+    3px 0, calc(100% - 3px) 0,
+    calc(100% - 3px) 3px, 100% 3px,
+    100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 3px) 100%, 3px 100%,
+    3px calc(100% - 3px), 0 calc(100% - 3px),
+    0 3px, 3px 3px
+  );
+}
+
+#help-dialog .ny-key-desc {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #e6edff;
+}
+
+#help-dialog .ny-key-desc em {
+  font-style: normal;
+  font-size: 15px;
+  color: #9aa7c4;
+}
+
+/* 5. Скроллбар-леденец (WebKit/Chromium) + деградация для Firefox */
+#help-dialog .content::-webkit-scrollbar {
+  width: 14px;
+}
+
+#help-dialog .content::-webkit-scrollbar-track {
+  background: #0b1636;
+  border: 1px solid #1c2c5a;
+  border-radius: 3px;
+}
+
+#help-dialog .content::-webkit-scrollbar-thumb {
+  background: repeating-linear-gradient(45deg, #d62839 0 6px, #ffffff 6px 12px);
+  border: 2px solid #0b1636;
+  border-radius: 6px;
+}
+
+#help-dialog .content::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.1);
+}
+
+#help-dialog .content::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@supports (-moz-appearance: none) {
+  #help-dialog .content {
+    scrollbar-width: auto;
+    scrollbar-color: #d62839 #0b1636;
+  }
+}
+
+/* 6. Подвал и контурная кнопка Close */
+#help-dialog > .dialog-footer {
+  flex: 0 0 auto;
+  position: relative;
+  border-top: 0;
+  padding: 18px 28px 22px;
+  justify-content: center;
+  text-align: center;
+}
+
+#help-dialog .dialog-footer .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 42px;
+  padding: 0 16px;
+  border-color: #4c74bc;
+  background: #12224f !important;
+  box-shadow: none !important;
+  color: #cfe0ff !important;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: none;
+}
+
+#help-dialog .dialog-footer .btn:hover,
+#help-dialog .dialog-footer .btn:focus-visible {
+  border-color: #6fd3f5;
+  color: #ffffff !important;
+  box-shadow: 0 0 8px rgba(111, 211, 245, .4) !important;
+}
+
+#help-dialog .dialog-footer .btn:focus-visible {
+  outline: 2px dashed #ffe08a;
+  outline-offset: 3px;
+}
+
+/* 8. Адаптив Get Help */
+@media (max-width: 650px) {
+  .dialog-ctn:has(#help-dialog) {
+    overflow: hidden;
+    padding: 36px 12px 12px;
+  }
+  #help-dialog {
+    position: relative;
+    inset: auto;
+    max-width: 580px !important;
+    width: 100%;
+    margin: auto;
+    border-radius: 6px;
+  }
+  #help-dialog > .pages {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 559px) {
+  .dialog-ctn:has(#help-dialog) {
+    padding: 28px 12px 12px;
+  }
+  #help-dialog {
+    max-width: calc(100vw - 24px) !important;
+    max-height: calc(100vh - 40px);
+  }
+  #help-dialog > .pages > [tab-name="help"] {
+    padding: 86px 16px 0;
+  }
+  #help-dialog > .pages > [tab-name="help"] > .heading {
+    padding-left: 32px;
+    padding-right: 32px;
+    margin-bottom: 14px;
+  }
+  #help-dialog > .pages > [tab-name="help"] > .heading::after {
+    display: none;
+  }
+  #help-dialog > .pages > [tab-name="help"] > .heading h1 {
+    font-size: 34px;
+  }
+  #help-dialog > .pages > [tab-name="help"] > .heading .subhead {
+    font-size: 16px;
+  }
+  #help-dialog > .pages > [tab-name="help"]::after,
+  #help-dialog > .dialog-footer::before,
+  #help-dialog > .dialog-footer::after {
+    display: none;
+  }
+  #help-dialog .content {
+    padding: 16px;
+    min-height: 160px;
+  }
+  #help-dialog .content h3 {
+    font-size: 18px;
+  }
+  #help-dialog .content p,
+  #help-dialog .ny-key-desc {
+    font-size: 16px;
+  }
+  #help-dialog .ny-key-col {
+    min-width: 78px;
+  }
+  #help-dialog .ny-help-keys kbd {
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    font-size: 13px;
+  }
+  #help-dialog .ny-key-sep {
+    margin: 0 5px;
+    font-size: 14px;
+  }
+  #help-dialog > .dialog-footer {
+    padding: 14px 16px 18px;
+  }
+}
+
+@media (max-height: 599px) {
+  .dialog-ctn:has(#help-dialog) {
+    padding: 26px 12px 10px;
+  }
+  #help-dialog {
+    max-height: calc(100vh - 36px);
+  }
+  #help-dialog > .pages > [tab-name="help"] {
+    padding-top: 76px;
+  }
+  #help-dialog > .pages > [tab-name="help"] > .heading {
+    margin-bottom: 12px;
+  }
+  #help-dialog > .pages > [tab-name="help"] > .heading h1 {
+    font-size: 34px;
+  }
+  #help-dialog .content {
+    min-height: 120px;
+    padding: 14px 18px;
+  }
+  #help-dialog > .dialog-footer {
+    padding: 12px 24px 14px;
+  }
 }

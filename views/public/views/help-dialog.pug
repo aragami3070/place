@@ -15,15 +15,30 @@
                     p Placing pixels is easy. Pan over to the area you want to place the pixel, zoom in, select your colour by clicking on it in the palette, and click where you want to place it.
                     h3 Keyboard Controls
                     p You can use the following keyboard controls on #{config.siteName}:
-                    ul
-                        li #[kbd G]: Toggle grid.
-                        li #[kbd Space]: Toggle zoom in/out.
-                        li #[kbd Esc]: Exit colour picker, exit dialog, deselect current colour.
-                        li #[kbd P]: Select the current colour under your mouse pointer #[em (donors only)].
-                        li #[kbd &#x25B2; / W]: Pan upward
-                        li #[kbd &#x25BC; / S]: Pan downward
-                        li #[kbd &#x25C0; / A]: Pan to the left
-                        li #[kbd &#x25B6; / D]: Pan to the right
-                    h3 Other topics
-                    p If you need help with anything else, please #[a(href="https://discord.gg/CgC8FTg") join our Discord here] so we can help you out.
+                    ul.ny-help-keys
+                        li #[span.ny-key-col #[kbd G]] #[span.ny-key-desc Toggle grid.]
+                        li #[span.ny-key-col #[kbd Space]] #[span.ny-key-desc Toggle zoom in/out.]
+                        li #[span.ny-key-col #[kbd Esc]] #[span.ny-key-desc Exit colour picker, exit dialog, deselect current colour.]
+                        li #[span.ny-key-col #[kbd &#x25B2;]#[span.ny-key-sep /]#[kbd W]] #[span.ny-key-desc Pan upward]
+                        li #[span.ny-key-col #[kbd &#x25BC;]#[span.ny-key-sep /]#[kbd S]] #[span.ny-key-desc Pan downward]
+                        li #[span.ny-key-col #[kbd &#x25C0;]#[span.ny-key-sep /]#[kbd A]] #[span.ny-key-desc Pan to the left]
+                        li #[span.ny-key-col #[kbd &#x25B6;]#[span.ny-key-sep /]#[kbd D]] #[span.ny-key-desc Pan to the right]
         .dialog-footer.align-end: a.btn.btn-popping(data-dialog-dismiss=true) Close
+    script.
+        (function(){
+            var dlg = document.getElementById('help-dialog');
+            if (!dlg) return;
+            var panel = dlg.querySelector('.content');
+            var ctn = dlg.parentElement;
+            if (!panel || !ctn) return;
+            var syncTabIndex = function(){
+                if (panel.scrollHeight > panel.clientHeight + 1) panel.setAttribute('tabindex', '0');
+                else panel.removeAttribute('tabindex');
+            };
+            window.addEventListener('resize', syncTabIndex);
+            if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncTabIndex).observe(panel);
+            if (typeof MutationObserver !== 'undefined') {
+                new MutationObserver(function(){ setTimeout(syncTabIndex, 0); }).observe(ctn, { attributes: true, attributeFilter: ['class'] });
+            }
+            syncTabIndex();
+        })();

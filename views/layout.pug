@@ -10,7 +10,7 @@ block dependencies
 - if(typeof isPoppedOut === "undefined") isPoppedOut = false;
 - var userAdmin = user ? user.admin : false, userMod = user ? user.moderator || userAdmin : false;
 - if(typeof needsHelp === "undefined") needsHelp = false;
-- var resourceVersion = "32"; // Increment this when you make a change to the HTML that absolutely requires CSS or JS refreshing
+- var resourceVersion = "33"; // Increment this when you make a change to the HTML that absolutely requires CSS or JS refreshing
 - css = resources.css.concat(css);
 - var bodyClasses = ["fixed-navbar"];
 - if (user) bodyClasses.push("signed-in");
@@ -103,6 +103,7 @@ html(lang="ru")
             +getViewExtensions("nav_left")
             +renderNavItem("Главная", "/", "home", true, "nav-home")
             +getViewExtensions("nav_inside")
+            +renderNavItem("Правила", "/guidelines", "book", true, "nav-guidelines")
             +renderNavItem("GitHub", repositoryUrl, "github", true, "nav-github")
             //- +renderNavItem("Donate", "https://www.paypal.me/dynastic", "money")
             if user && userMod
@@ -118,8 +119,6 @@ html(lang="ru")
                     #[span(name="user-dropdown") #{user.usernameSet ? user.name : ""}] #[span.caret]
                 ul.dropdown-menu
                   +renderNavItem("Профиль", "/account", "user-circle-o", true, "nav-your-profile")
-                  +renderNavItem("Что нового", "javascript:void(0)", "list", true, "nav-whats-new")
-                  +renderNavItem("Правила", "/guidelines", "handshake-o", true, "nav-rules")
                   li.divider(role="separator")
                   +renderNavItem("Выйти", `/signout?redirectURL=${redirectURLPart}`, "sign-out", true, "nav-sign-out")
             else

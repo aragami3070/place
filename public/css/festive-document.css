@@ -1,0 +1,267 @@
+/* Новогоднее оформление текстовых страниц (правила, политика и т.п.). */
+body:has(.ny-doc-page) {
+  background: radial-gradient(ellipse at 50% 0, #162b54, #091832 65%);
+  min-height: 100vh;
+  color: #e6edff;
+}
+
+body:has(.ny-doc-page) footer.footer {
+  background: transparent;
+  border-top: 1px solid #24356a;
+  color: #7f93a8;
+}
+
+body:has(.ny-doc-page) footer.footer a {
+  color: #6fd3f5;
+}
+
+.ny-doc-page {
+  padding: 56px 16px 48px;
+}
+
+.ny-doc-card {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 96px 28px 28px;
+  border: 2px solid #5878b8;
+  border-radius: 6px;
+  background: #0e203f;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+  overflow: visible;
+}
+
+/* Переиспользованные гирлянда и снег из новогодних модалок */
+.ny-doc-card::before,
+.ny-doc-card::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -33px;
+  width: 255px;
+  height: 150px;
+  pointer-events: none;
+  background-image: url('/img/ny-modal-lights.svg?v=25');
+  background-size: 195px 105px;
+  background-position: 89px 31px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.ny-doc-card::before {
+  left: -12px;
+  transform: scaleX(-1);
+}
+
+.ny-doc-card::after {
+  right: -12px;
+}
+
+.ny-doc-snow {
+  position: absolute;
+  z-index: 3;
+  top: -35px;
+  width: 198px;
+  height: 66px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 198px 66px;
+  image-rendering: pixelated;
+}
+
+.ny-doc-snow--left {
+  left: -14px;
+  background-image: url('/img/ny-modal-snow.svg?v=23');
+}
+
+.ny-doc-snow--right {
+  right: -14px;
+  background-image: url('/img/ny-modal-snow-right.svg?v=23');
+}
+
+.ny-doc-panel {
+  position: relative;
+  z-index: 1;
+  padding: 28px 32px;
+  border: 2px solid #1c2c5a;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #2d4a8a;
+  background: #0a1530;
+}
+
+.ny-doc-panel h1 {
+  margin: 0 0 22px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #24356a;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  text-align: center;
+}
+
+.ny-doc-panel h2,
+.ny-doc-panel h3 {
+  margin: 26px 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #e8b95a;
+}
+
+.ny-doc-panel h2:first-of-type {
+  margin-top: 0;
+}
+
+.ny-doc-panel p,
+.ny-doc-panel li {
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #e6edff;
+}
+
+.ny-doc-panel p {
+  margin: 0 0 12px;
+}
+
+.ny-doc-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.ny-doc-panel ol,
+.ny-doc-panel ul {
+  margin: 8px 0 12px;
+  padding-left: 24px;
+}
+
+.ny-doc-panel li {
+  margin-bottom: 8px;
+}
+
+.ny-doc-panel li:last-child {
+  margin-bottom: 0;
+}
+
+.ny-doc-panel ol li::marker {
+  color: #ffcc4d;
+  font-weight: 700;
+}
+
+.ny-doc-panel strong,
+.ny-doc-panel b {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.ny-doc-panel a {
+  color: #6fd3f5;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ny-doc-panel a:hover {
+  color: #b8ecff;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+.ny-doc-footer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 22px;
+}
+
+.ny-doc-footer::before,
+.ny-doc-footer::after {
+  content: '❄';
+  position: absolute;
+  bottom: 0;
+  color: #e8f7ff;
+  font-size: 27px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.ny-doc-footer::before { left: -14px; }
+.ny-doc-footer::after { right: -14px; }
+
+.ny-doc-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 190px;
+  height: 42px;
+  padding: 0 20px;
+  border: 2px solid #4c74bc;
+  border-radius: 4px;
+  background: #12224f;
+  color: #cfe0ff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color .12s, color .12s, box-shadow .12s, transform .12s;
+}
+
+.ny-doc-back:hover,
+.ny-doc-back:focus-visible {
+  border-color: #6fd3f5;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 0 8px rgba(111, 211, 245, .4);
+}
+
+.ny-doc-back:focus-visible {
+  outline: 2px dashed #ffe08a;
+  outline-offset: 3px;
+}
+
+.ny-doc-back:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 559px) {
+  .ny-doc-page {
+    padding: 36px 12px 32px;
+  }
+  .ny-doc-card {
+    padding: 72px 14px 18px;
+  }
+  .ny-doc-card::before,
+  .ny-doc-card::after {
+    width: 170px;
+    top: -22px;
+    background-size: 140px 82px;
+    background-position: 50px 20px;
+  }
+  .ny-doc-card::before { left: -6px; }
+  .ny-doc-card::after { right: -6px; }
+  .ny-doc-snow {
+    width: 132px;
+    height: 44px;
+    top: -24px;
+    background-size: 132px 44px;
+  }
+  .ny-doc-snow--left { left: -8px; }
+  .ny-doc-snow--right { right: -8px; }
+  .ny-doc-panel {
+    padding: 18px 16px;
+  }
+  .ny-doc-panel h1 {
+    font-size: 24px;
+  }
+  .ny-doc-panel h2,
+  .ny-doc-panel h3 {
+    font-size: 18px;
+  }
+  .ny-doc-panel p,
+  .ny-doc-panel li {
+    font-size: 15.5px;
+  }
+  .ny-doc-footer::before,
+  .ny-doc-footer::after {
+    display: none;
+  }
+}

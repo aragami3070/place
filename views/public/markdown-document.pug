@@ -1,4 +1,11 @@
 extends ../layout
+block dependencies
+    - var css = ["/css/festive-document.css"];
 block content
-    .container.norctn
-        div !{md}
+    .ny-doc-page
+        .ny-doc-card
+            .ny-doc-snow.ny-doc-snow--left(aria-hidden="true")
+            .ny-doc-snow.ny-doc-snow--right(aria-hidden="true")
+            .ny-doc-panel !{md}
+            .ny-doc-footer
+                a.ny-doc-back(href="/") ← Вернуться на холст

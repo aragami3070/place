@@ -11,7 +11,7 @@
                 if (config.ldap && config.ldap.enabled) || (config.openid && config.openid.enabled)
                     br
                     div.alert.alert-info
-                        h4 Вход через вузовские учётки
+                        h4 Вход через доменную учетку
                         if config.openid && config.openid.enabled
                             p: a.btn.btn-lg.btn-success(href="/auth/openid") #{config.openid.buttonLabel || "Войти через OpenID"}
                 else if !config.maintenance || config.maintenance.allowSignups

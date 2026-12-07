@@ -79,6 +79,7 @@ module.exports = {
         // При enabled самостоятельная регистрация отключена, аккаунт создаётся при первом успешном входе (имя = логин LDAP).
         // Локальные аккаунты, созданные вручную (например, админ), по-прежнему входят по своему паролю.
         "enabled": envBool("LDAP_ENABLED"),
+        "showModal": envBool("SHOW_LDAP_MODAL", true),
         "url": process.env.LDAP_URL,
         "bindDnTemplate": process.env.LDAP_BIND_DN_TEMPLATE, // шаблон с {user}
         "searchBaseDN": process.env.LDAP_SEARCH_BASE_DN,

@@ -151,7 +151,7 @@ var popoutController = {
             var almostSameDate = now.getMonth() == date.getMonth() && now.getFullYear() == date.getFullYear();
             var isToday = now.getDate() == date.getDate();
             var isYesterday = !isToday && now.getDate() == date.getDate() - 1;
-            return `${isToday ? "Today" : (isYesterday ? "Yesterday" : date.toLocaleDateString())}, ${date.toLocaleTimeString()}`
+            return `${isToday ? "Сегодня" : (isYesterday ? "Вчера" : date.toLocaleDateString("ru-RU"))}, ${date.toLocaleTimeString("ru-RU")}`
         }
         var prevHeight = null;
         if(!alwaysScrollToBottom) prevHeight = $("#chat-messages")[0].scrollHeight;
@@ -231,12 +231,12 @@ var popoutController = {
         var input = $("#chat-input-field");
         var btn = $("#chat-send-btn");
         if(input.val().length <= 0) return;
-        btn.text("Sending…").attr("disabled", "disabled");
+        btn.text("Отправка…").attr("disabled", "disabled");
         console.log()
         var coords = this.place.getCoordinates();
         var text = input.val();
-        placeAjax.post("/api/chat", {text: text, x: coords.x, y: coords.y}, "An unknown error occurred while trying to send your chat message.", () => {
-            btn.text("Send").removeAttr("disabled");
+        placeAjax.post("/api/chat", {text: text, x: coords.x, y: coords.y}, "Не удалось отправить сообщение.", () => {
+            btn.text("Отправить").removeAttr("disabled");
         }).then((response) => {
             app.ignoreChatFocus = true;
             app.loadActiveUsers();
@@ -254,7 +254,7 @@ var popoutController = {
             app.layoutLeaderboard();
         }).catch((err) => {
             console.log("Failed to load leaderboard data.", err);
-            app.showTextOnTab("leaderboard", "Failed to load");
+            app.showTextOnTab("leaderboard", "Не удалось загрузить");
         });
     },
 
@@ -267,15 +267,15 @@ var popoutController = {
         }
         var tab = $("#leaderboardTab");
         tab.find("*").remove();
-        if(!this.leaderboard) return this.showTextOnTab("leaderboard", "Loading…");
-        if(this.leaderboard.length <= 0) return this.showTextOnTab("leaderboard", "No leaderboard data");
-        var topPlace = $(`<div class="top-place"><i class="fa fa-trophy big-icon"></i><span class="info">Leader</span></div>`).appendTo(tab);
+        if(!this.leaderboard) return this.showTextOnTab("leaderboard", "Загрузка…");
+        if(this.leaderboard.length <= 0) return this.showTextOnTab("leaderboard", "Нет данных лидерборда");
+        var topPlace = $(`<div class="top-place"><i class="fa fa-trophy big-icon"></i><span class="info">Лидер</span></div>`).appendTo(tab);
         var userInfo = $("<div>").addClass("leader-info").appendTo(topPlace);
         $("<a>").addClass("name").attr("href", `/@${this.leaderboard[0].username}`).text(this.leaderboard[0].username).appendTo(userInfo);
-        $("<span>").addClass("pixel-label").text("Pixels placed").appendTo(userInfo);
+        $("<span>").addClass("pixel-label").text("Поставлено пикселей").appendTo(userInfo);
         var subdetails = $("<div>").addClass("subdetails row-fluid clearfix").appendTo(userInfo);
-        getStatElement("This week", this.leaderboard[0].statistics.placesThisWeek.toLocaleString()).addClass("col-xs-6").appendTo(subdetails);
-        getStatElement("Total", this.leaderboard[0].statistics.totalPlaces.toLocaleString()).addClass("col-xs-6").appendTo(subdetails);
+        getStatElement("За неделю", this.leaderboard[0].statistics.placesThisWeek.toLocaleString()).addClass("col-xs-6").appendTo(subdetails);
+        getStatElement("Всего", this.leaderboard[0].statistics.totalPlaces.toLocaleString()).addClass("col-xs-6").appendTo(subdetails);
         if(this.leaderboard.length > 1) {
             this.leaderboard.forEach((item, index) => {
                 if(index > 0) {
@@ -285,15 +285,15 @@ var popoutController = {
                     $("<a>").text(item.username).attr("href", `/@${item.username}`).appendTo($("<td>").appendTo(row));
                     var info1 = $("<td>").addClass("stat").appendTo(row);
                     $("<span>").text(item.statistics.placesThisWeek.toLocaleString()).appendTo(info1);
-                    $("<span>").text("This week").addClass("row-label").appendTo(info1);
+                    $("<span>").text("За неделю").addClass("row-label").appendTo(info1);
                     var info2 = $("<td>").addClass("stat").appendTo(row);
                     $("<span>").text(item.statistics.totalPlaces.toLocaleString()).appendTo(info2);
-                    $("<span>").text("Total").addClass("row-label").appendTo(info2);
+                    $("<span>").text("Всего").addClass("row-label").appendTo(info2);
                 }
             });
         }
-        if(this.leaderboardUpdated) $("<small>").addClass("last-update").text(`Last updated at ${this.leaderboardUpdated.toLocaleString()}.`).appendTo(tab);
-        $("<p>").addClass("text-muted").text("Leaderboards are calculated based on the number of pixels you have placed (that someone else hasn't overwritten) over the span of the last week. To get a spot on the leaderboard, start placing!").appendTo(tab);
+        if(this.leaderboardUpdated) $("<small>").addClass("last-update").text(`Обновлено: ${this.leaderboardUpdated.toLocaleString("ru-RU")}.`).appendTo(tab);
+        $("<p>").addClass("text-muted").text("Рейтинг рассчитывается по числу поставленных вами (и не перезаписанных другими) пикселей за последнюю неделю. Чтобы попасть в лидерборд, начните рисовать!").appendTo(tab);
     },
 
     loadActiveUsers: function() {
@@ -303,12 +303,12 @@ var popoutController = {
             app.layoutActiveUsers();
         }).catch((err) => {
             console.error("Failed to load active user data.", err);
-            app.showTextOnTab("active-users", "Failed to load");
+            app.showTextOnTab("active-users", "Не удалось загрузить");
         });
     },
 
     layoutActiveUsers: function() {
-        if(this.activeUsers.length <= 0) return this.showTextOnTab("active-users", "No Active Users");
+        if(this.activeUsers.length <= 0) return this.showTextOnTab("active-users", "Никого нет онлайн");
         var tab = $("#activeUsersTab");
         tab.find("*").remove();
         var usersCtn = $(`<div>`).appendTo(tab);
@@ -319,11 +319,11 @@ var popoutController = {
                 var badgeCtn = $("<div>").addClass("rank-container").appendTo(row);
                 item.badges.filter((badge) => !badge.isLowRanking).forEach((badge) => renderBadge(badge, false).appendTo(badgeCtn));
             }
-            var lastSeen = $("<span>").text("Last seen ").addClass("last-seen").appendTo(row);
+            var lastSeen = $("<span>").text("Был(а) ").addClass("last-seen").appendTo(row);
             var date = item.statistics.lastSeenActively;
-            $("<time>").attr("datetime", date).attr("title", new Date(date).toLocaleString()).text($.timeago(date)).appendTo($("<strong>").appendTo(lastSeen));
+            $("<time>").attr("datetime", date).attr("title", new Date(date).toLocaleString("ru-RU")).text($.timeago(date)).appendTo($("<strong>").appendTo(lastSeen));
         });
-        $("<p>").addClass("text-muted").text("Users that are both logged in and have either placed a pixel or sent a chat message in the last five minutes will appear here. This tab is updated once a minute, so data may appear delayed.").appendTo(tab);
+        $("<p>").addClass("text-muted").text("Здесь отображаются авторизованные пользователи, которые поставили пиксель или написали в чат за последние 5 минут. Список обновляется раз в минуту.").appendTo(tab);
     },
 
     isInPopOutWindow: function() {

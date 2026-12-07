@@ -82,7 +82,7 @@ function DialogController(dialog) {
                 if(form.data("submitting")) return;
                 var submitButton = form.find("input[type=submit], button[type=submit]");
                 var origSubmitButtonText = submitButton.text();
-                submitButton.text("Loading").attr("disabled", "disabled");
+                submitButton.text("Загрузка…").attr("disabled", "disabled");
                 form.data("submitting", true);
                 placeAjax.post("/api" + call, data, null, () => {
                     submitButton.removeAttr("disabled");
@@ -107,7 +107,7 @@ function DialogController(dialog) {
                     }
                     if(tab == "sign-up" && typeof grecaptcha !== "undefined") grecaptcha.reset();
                     me.shake();
-                    var error = "An unknown error occurred while attempting to authenticate you.";
+                    var error = "Произошла неизвестная ошибка при входе.";
                     if(err && err.message) error = err.message;
                     me.showErrorOnTab(tab, error);
                 });
@@ -134,7 +134,7 @@ function DialogController(dialog) {
                     return;
                 }
                 var alert = $("<div>").addClass("tab-error alert alert-danger").hide().appendTo(tabContent).fadeIn();
-                $("<strong>").text("Uh oh! ").appendTo(alert);
+                $("<strong>").text("Ошибка! ").appendTo(alert);
                 $("<span>").text(text).appendTo(alert);
             } else {
                 tabContent.find(".tab-error").remove();
@@ -142,6 +142,7 @@ function DialogController(dialog) {
         },
 
         switchTab: function(tab, animated = true) {
+            if(this.dialog.find(`.pages > div[tab-name=${tab}]`).length === 0) tab = this.dialog.find(".pages > div").first().attr("tab-name");
             if(tab == this.currentTab || this.isAnimating) return;
             this.dialog.find(`.pages > div:not([tab-name=${tab}]) .tab-error`).remove();
             this.currentTab = tab;
@@ -188,7 +189,7 @@ function DialogController(dialog) {
     }.setup();
 }
 
-const defaultErrorMessage = "An unknown error occurred while trying to make that request.";
+const defaultErrorMessage = "Произошла неизвестная ошибка при выполнении запроса.";
 var placeAjax = {
 	ajax: function(data, defaultErrorMessage = defaultErrorMessage, alwaysCallback = null) {
 		return new Promise((resolve, reject) => {

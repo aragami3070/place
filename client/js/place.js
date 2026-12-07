@@ -13,9 +13,9 @@ var BetaDialogController = DialogController($("#beta-dialog"));
 BetaDialogController.dialog.find("#signup").click(function() {
     placeAjax.post("/api/beta-signup", null, null).then(data => {
         if (data.success) return BetaDialogController.hide();
-        BetaDialogController.showErrorOnTab("enroll", "An error occured whilst signing you up for the beta program.");
+        BetaDialogController.showErrorOnTab("enroll", "Произошла ошибка при записи в бета-программу.");
     }).catch(e => {
-        BetaDialogController.showErrorOnTab("enroll", "An error occured whilst signing you up for the beta program.");
+        BetaDialogController.showErrorOnTab("enroll", "Произошла ошибка при записи в бета-программу.");
     })
 })
 
@@ -320,7 +320,7 @@ var place = {
     getCanvasImage: function() {
         if(this.loadedImage) return;
         var app = this;
-        this.adjustLoadingScreen("Loading…");;
+        this.adjustLoadingScreen("Загрузка…");;
         this.loadImage().then((image) => {
             app.adjustLoadingScreen();
             app.canvasController.clearCanvas();
@@ -332,13 +332,13 @@ var place = {
         }).catch((err) => {
             console.error("Error loading board image", err);
             if(typeof err.status !== "undefined" && err.status === 503) {
-                app.adjustLoadingScreen("Waiting for server…");
+                app.adjustLoadingScreen("Ожидание сервера…");
                 console.log("Server wants us to await its instruction");
                 setTimeout(function() {
                     app.getCanvasImage()
                 }, 15000);
             } else {
-                app.adjustLoadingScreen("An error occurred. Please wait…");
+                app.adjustLoadingScreen("Произошла ошибка. Подождите…");
                 setTimeout(function() {
                     app.getCanvasImage()
                 }, 5000);
@@ -559,7 +559,7 @@ var place = {
                 });
             }
         } else {
-            overlay.text(this.hasTriedToFetchAvailability ? "An error occurred while loading colours. Retrying…" : "Loading…").show();
+            overlay.text(this.hasTriedToFetchAvailability ? "Ошибка загрузки палитры. Повтор…" : "Загрузка…").show();
         }
     },
 
@@ -737,12 +737,12 @@ var place = {
     },
 
     _adjustZoomButtonText: function() {
-        if (this.zoomButton) $(this.zoomButton).html(`<i class="fa fa-fw fa-search-${this.zooming.zoomedIn ? "minus" : "plus"}"></i>`).attr("title", (this.zooming.zoomedIn ? "Zoom Out" : "Zoom In") + " (spacebar)");
+        if (this.zoomButton) $(this.zoomButton).html(`<i class="fa fa-fw fa-search-${this.zooming.zoomedIn ? "minus" : "plus"}"></i>`).attr("title", (this.zooming.zoomedIn ? "Отдалить" : "Приблизить") + " (пробел)");
     },
 
     _adjustGridButtonText: function() {
         var gridShown = $(this.grid).hasClass("show");
-        if (this.gridButton) $(this.gridButton).html(`<i class="fa fa-fw fa-${gridShown ? "square" : "th"}"></i>`).attr("title", (gridShown ? "Hide Grid" : "Show Grid") + " (G)");
+        if (this.gridButton) $(this.gridButton).html(`<i class="fa fa-fw fa-${gridShown ? "square" : "th"}"></i>`).attr("title", (gridShown ? "Скрыть сетку" : "Показать сетку") + " (G)");
     },
 
     setZoomButton: function(btn) {
@@ -762,7 +762,7 @@ var place = {
             var app = this;
             var clipboard = new Clipboard(btn);
             $(btn).addClass("clickable").tooltip({
-                title: "Copied to clipboard!",
+                title: "Скопировано!",
                 trigger: "manual",
             });
             clipboard.on("success", function(e) {
@@ -881,7 +881,7 @@ var place = {
     },
 
     getPixel: function(x, y, callback) {
-        return placeAjax.get(`/api/pos-info`, {x: x, y: y}, "An error occurred while trying to retrieve data about that pixel.").then((data) => {
+        return placeAjax.get(`/api/pos-info`, {x: x, y: y}, "Не удалось получить информацию о пикселе.").then((data) => {
             callback(null, data);
         }).catch((err) => callback(err));
     },
@@ -893,7 +893,7 @@ var place = {
     updatePlaceTimer: function() {
         if(this.isSignedIn()) {
             this.changePlaceTimerVisibility(true);
-            $(this.placeTimer).children("span").text("Loading…");
+            $(this.placeTimer).children("span").text("Загрузка…");
             var a = this;
             return placeAjax.get("/api/timer").then((data) => a.doTimer(data.timer)).catch((err) => this.changePlaceTimerVisibility(false));
         }
@@ -926,10 +926,10 @@ var place = {
                 var formattedTime = `${minutes}:${padLeft(seconds.toString(), "0", 2)}`;
                 document.title = `[${formattedTime}] | ${this.originalTitle}`;
                 var shouldShowNotifyButton = !this.notificationHandler.canNotify() && this.notificationHandler.isAbleToRequestPermission();
-                $(this.placeTimer).children("span").html("You may place again in <strong>" + formattedTime + "</strong>." + (shouldShowNotifyButton ? " <a href=\"#\" id=\"notify-me\">Notify me</a>." : ""));
+                $(this.placeTimer).children("span").html("Следующий пиксель через <strong>" + formattedTime + "</strong>." + (shouldShowNotifyButton ? " <a href=\"#\" id=\"notify-me\">Уведомить</a>." : ""));
                 return;
             } else if(this.fullUnlockTime > 5) { // only notify if full countdown exceeds 5 seconds
-                this.notificationHandler.sendNotification(this.getSiteName(), "You may now place!");
+                this.notificationHandler.sendNotification(this.getSiteName(), "Можно ставить пиксель!");
             }
         }
         if(this.secondTimer) clearInterval(this.secondTimer);
@@ -1073,15 +1073,15 @@ var place = {
                     var userInfoCtn = popover.find(".user-info");
                     userInfoCtn.show();
                     userInfoCtn.find(".field").remove();
-                    getUserInfoTableItem("Total pixels placed", data.pixel.user.statistics.totalPlaces.toLocaleString()).appendTo(userInfoCtn);
-                    if(data.pixel.user.statistics.placesThisWeek !== null) getUserInfoTableItem("Pixels this week", data.pixel.user.statistics.placesThisWeek.toLocaleString()).appendTo(userInfoCtn);
-                    getUserInfoDateTableItem("Account created", data.pixel.user.creationDate).appendTo(userInfoCtn);
-                    var latestCtn = getUserInfoDateTableItem("Last placed", data.pixel.user.statistics.lastPlace).appendTo(userInfoCtn);
+                    getUserInfoTableItem("Всего пикселей", data.pixel.user.statistics.totalPlaces.toLocaleString()).appendTo(userInfoCtn);
+                    if(data.pixel.user.statistics.placesThisWeek !== null) getUserInfoTableItem("За эту неделю", data.pixel.user.statistics.placesThisWeek.toLocaleString()).appendTo(userInfoCtn);
+                    getUserInfoDateTableItem("Аккаунт создан", data.pixel.user.creationDate).appendTo(userInfoCtn);
+                    var latestCtn = getUserInfoDateTableItem("Последний пиксель", data.pixel.user.statistics.lastPlace).appendTo(userInfoCtn);
                     if(data.pixel.user.latestPixel && data.pixel.user.latestPixel.isLatest) {
                         var latest = data.pixel.user.latestPixel;
                         var element = $("<div>")
-                        if(data.pixel.point.x == latest.point.x && data.pixel.point.y == latest.point.y) $("<span>").addClass("secondary-info").text("(this pixel)").appendTo(element);
-                        else $("<a>").attr("href", "javascript:void(0)").text(`at (${latest.point.x.toLocaleString()}, ${latest.point.y.toLocaleString()})`).click(() => app.zoomIntoPoint(latest.point.x, latest.point.y, false)).appendTo(element);
+                        if(data.pixel.point.x == latest.point.x && data.pixel.point.y == latest.point.y) $("<span>").addClass("secondary-info").text("(этот пиксель)").appendTo(element);
+                        else $("<a>").attr("href", "javascript:void(0)").text(`в (${latest.point.x.toLocaleString()}, ${latest.point.y.toLocaleString()})`).click(() => app.zoomIntoPoint(latest.point.x, latest.point.y, false)).appendTo(element);
                         element.appendTo(latestCtn.find(".value"));
                     }
                     popover.find("#pixel-data-username").attr("href", `/@${data.pixel.user.username}`);
@@ -1100,7 +1100,7 @@ var place = {
             this.changePlacingModalVisibility(true);
             var hex = this.getCurrentColourHex();
             this.placing = true;
-            placeAjax.post("/api/place", { x: x, y: y, hex: hex }, "An error occurred while trying to place your pixel.", () => {
+            placeAjax.post("/api/place", { x: x, y: y, hex: hex }, "Не удалось поставить пиксель.", () => {
                 this.changePlacingModalVisibility(false);
                 this.placing = false;
             }).then((data) => {
@@ -1159,9 +1159,9 @@ var place = {
     },
 
     getUserStateText: function(userState) {
-        if(userState == "ban") return "Banned user";
-        if(userState == "deactivated") return "Deactivated user";
-        return "Deleted account";
+        if(userState == "ban") return "Заблокирован";
+        if(userState == "deactivated") return "Отключён";
+        return "Аккаунт удалён";
     },
 
     showAdminBroadcast: function(title, message, style, timeout = 0) {
@@ -1468,8 +1468,8 @@ if(place.isSignedIn()) {
         },
 
         layoutChangelogs: function() {
-            if(!this.changelogs) return this.contentElement.addClass("needs-margin").text("Loading…");
-            if(this.changelogs.length <= 0) return this.contentElement.addClass("needs-margin").text("There's no changelog to show.");
+            if(!this.changelogs) return this.contentElement.addClass("needs-margin").text("Загрузка…");
+            if(this.changelogs.length <= 0) return this.contentElement.addClass("needs-margin").text("Пока нет записей.");
             this.contentElement.html("").removeClass("needs-margin");
             this.changelogs.forEach((changelog) => {
                 var element = $("<div>").addClass("changelog-info").attr("data-changelog-version", changelog.version).appendTo(this.contentElement);
@@ -1491,9 +1491,9 @@ if(place.isSignedIn()) {
             var date = new Date(dateStr);
             var t = new Date(), y = new Date();
             y.setDate(y.getDate() - 1);
-            if(date.toDateString() == (new Date()).toDateString()) return "Today";
-            else if(date.toDateString() == y.toDateString()) return "Yesterday";
-            else return date.toLocaleDateString();
+            if(date.toDateString() == (new Date()).toDateString()) return "Сегодня";
+            else if(date.toDateString() == y.toDateString()) return "Вчера";
+            else return date.toLocaleDateString("ru-RU");
         }
     }.setup();
     $(document).ready(function() {
@@ -1502,6 +1502,31 @@ if(place.isSignedIn()) {
 }
 
 $(document).ready(function() {
+    if ($.timeago && $.timeago.settings) {
+        function ruNum(n, f, s, t) {
+            var n10 = n % 10;
+            if (n10 == 1 && (n == 1 || n > 20)) return f;
+            if (n10 > 1 && n10 < 5 && (n > 20 || n < 10)) return s;
+            return t;
+        }
+        $.timeago.settings.strings = {
+            prefixAgo: null,
+            prefixFromNow: "через",
+            suffixAgo: "назад",
+            suffixFromNow: null,
+            seconds: "меньше минуты",
+            minute: "минуту",
+            minutes: function(v) { return ruNum(v, "%d минуту", "%d минуты", "%d минут"); },
+            hour: "час",
+            hours: function(v) { return ruNum(v, "%d час", "%d часа", "%d часов"); },
+            day: "день",
+            days: function(v) { return ruNum(v, "%d день", "%d дня", "%d дней"); },
+            month: "месяц",
+            months: function(v) { return ruNum(v, "%d месяц", "%d месяца", "%d месяцев"); },
+            year: "год",
+            years: function(v) { return ruNum(v, "%d год", "%d года", "%d лет"); }
+        };
+    }
     if(hashHandler.getHash()["beta"] != null) {
         hashHandler.deleteHashKey("beta");
         BetaDialogController.show();

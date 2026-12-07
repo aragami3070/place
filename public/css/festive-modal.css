@@ -116,6 +116,7 @@
 #sign-in-dialog .pages > [tab-name="sign-up"] .alert-info a[href="/auth/openid"]:focus-visible,
 #sign-in-dialog .ny-login .ny-login-openid:focus-visible { outline: 3px dotted #ffe08a; outline-offset: 3px; }
 #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .switchers > div > div { margin: 0 48px; padding: 20px 0 24px; border-color: #24356a; }
+#sign-in-dialog > .switchers.ny-switchers-empty { position: relative; height: 38px; }
 
 /* Угловые снежинки в нижней части модалок */
 #sign-in-dialog:has(.pages > :is([tab-name="sign-up"], [tab-name="sign-in"]).active) > .switchers::before,

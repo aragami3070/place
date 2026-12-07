@@ -4,7 +4,7 @@
     #loading
         .content
             img.icon(src="/img/festive-brand.svg?v=" + resourceVersion, height="75", alt="")
-            span.text Loading…
+            span.text Загрузка…
     .canvas-container
         include pixel-data
         .button-ctn
@@ -54,15 +54,15 @@
                     .content#palette
                         #menu-content-ctn
                             .menu-section
-                                span.menu-heading Templates
-                                #templates-ctn Loading templates…
+                                span.menu-heading Шаблоны
+                                #templates-ctn Загрузка шаблонов…
                             .menu-section
-                                span.menu-heading Warps
-                                #warps-ctn Loading warps…
+                                span.menu-heading Метки
+                                #warps-ctn Загрузка меток…
                         #palette-content-ctn
                             .overlay#sign-in-reminder
-                                span #[a#overlay-sign-in(data-place-trigger="openSignInDialog", href="javascript:void(0)") Sign in] or #[a#overlay-sign-up(data-place-trigger="openSignUpDialog", href="javascript:void(0)") sign up] to start placing!
-                            .overlay#placing-modal Placing…
+                                span #[a#overlay-sign-in(data-place-trigger="openSignInDialog", href="javascript:void(0)") Войдите] или #[a#overlay-sign-up(data-place-trigger="openSignUpDialog", href="javascript:void(0)") зарегистрируйтесь], чтобы начать рисовать!
+                            .overlay#placing-modal Ставим пиксель…
                             .overlay#place-timer: span
                             .overlay#availability-loading-modal
         canvas#place-canvas(height="100%", width="100%")

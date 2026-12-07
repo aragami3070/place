@@ -5,25 +5,24 @@
         .pages
             .active(tab-name="help")
                 .heading.no-margin
-                    span.site #{config.siteName}
-                    h1 Get Help
-                    p.subhead Help using #{config.siteName}.
+                    h1 Помощь
+                    p.subhead Как пользоваться холстом.
                 .content
-                    h3 Getting an account
-                    p You can sign in or create a #{config.siteName} account by clicking Get Started in the top navigation bar. Once you do this, you can enter your current account details or create a new one. We also allow authentication through various third-party services, if you would prefer that.
-                    h3 Placing pixels
-                    p Placing pixels is easy. Pan over to the area you want to place the pixel, zoom in, select your colour by clicking on it in the palette, and click where you want to place it.
-                    h3 Keyboard Controls
-                    p You can use the following keyboard controls on #{config.siteName}:
+                    h3 Вход в аккаунт
+                    p Вы можете войти, нажав #[strong Начать] в верхней панели навигации. Вход выполняется по вузовским учётным записям — аккаунт создаётся автоматически при первом входе.
+                    h3 Размещение пикселей
+                    p Ставить пиксели просто: переместитесь к нужной области холста, приблизьте масштаб, выберите цвет в палитре и нажмите туда, куда хотите поставить пиксель.
+                    h3 Управление с клавиатуры
+                    p Доступны следующие горячие клавиши:
                     ul.ny-help-keys
-                        li #[span.ny-key-col #[kbd G]] #[span.ny-key-desc Toggle grid.]
-                        li #[span.ny-key-col #[kbd Space]] #[span.ny-key-desc Toggle zoom in/out.]
-                        li #[span.ny-key-col #[kbd Esc]] #[span.ny-key-desc Exit colour picker, exit dialog, deselect current colour.]
-                        li #[span.ny-key-col #[kbd &#x25B2;]#[span.ny-key-sep /]#[kbd W]] #[span.ny-key-desc Pan upward]
-                        li #[span.ny-key-col #[kbd &#x25BC;]#[span.ny-key-sep /]#[kbd S]] #[span.ny-key-desc Pan downward]
-                        li #[span.ny-key-col #[kbd &#x25C0;]#[span.ny-key-sep /]#[kbd A]] #[span.ny-key-desc Pan to the left]
-                        li #[span.ny-key-col #[kbd &#x25B6;]#[span.ny-key-sep /]#[kbd D]] #[span.ny-key-desc Pan to the right]
-        .dialog-footer.align-end: a.btn.btn-popping(data-dialog-dismiss=true) Close
+                        li #[span.ny-key-col #[kbd G]] #[span.ny-key-desc Показать или скрыть сетку.]
+                        li #[span.ny-key-col #[kbd Space]] #[span.ny-key-desc Приблизить или отдалить холст.]
+                        li #[span.ny-key-col #[kbd Esc]] #[span.ny-key-desc Закрыть выбор цвета, закрыть окно, сбросить выбранный цвет.]
+                        li #[span.ny-key-col #[kbd &#x25B2;]#[span.ny-key-sep /]#[kbd W]] #[span.ny-key-desc Переместиться вверх.]
+                        li #[span.ny-key-col #[kbd &#x25BC;]#[span.ny-key-sep /]#[kbd S]] #[span.ny-key-desc Переместиться вниз.]
+                        li #[span.ny-key-col #[kbd &#x25C0;]#[span.ny-key-sep /]#[kbd A]] #[span.ny-key-desc Переместиться влево.]
+                        li #[span.ny-key-col #[kbd &#x25B6;]#[span.ny-key-sep /]#[kbd D]] #[span.ny-key-desc Переместиться вправо.]
+        .dialog-footer.align-end: a.btn.btn-popping(data-dialog-dismiss=true) Закрыть
     script.
         (function(){
             var dlg = document.getElementById('help-dialog');

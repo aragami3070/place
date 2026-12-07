@@ -475,13 +475,13 @@ UserSchema.methods.getBadges = function(app) {
     var badges = [];
     if(app) {
         var rank = app.leaderboardManager.getUserRank(this.id);
-        if(rank) badges.push({ text: `Ranked #${rank.toLocaleString()}`, style: rank <= 5 ? "danger" : "info", isRanking: true, lowPriority: true, isLowRanking: rank > 25 });
+        if(rank) badges.push({ text: `Топ #${rank.toLocaleString()}`, style: rank <= 5 ? "danger" : "info", isRanking: true, lowPriority: true, isLowRanking: rank > 25 });
     }
-    if(this.banned) badges.push({ text: "Banned", style: "danger", title: "This user has been banned for breaking the rules." });
-    else if(this.isMarkedForDeletion()) badges.push({ text: "Deleted", style: "danger", title: "This user chose to delete their account." });
-    else if(this.deactivated) badges.push({ text: "Deactivated", style: "danger", title: "This user chose to deactivate their account." });
-    if(this.admin) badges.push({ text: "Admin", style: "warning", inlineBefore: true, title: "This user is an administrator." });
-    else if(this.moderator) badges.push({ text: "Moderator", shortText: "Mod", style: "warning", inlineBefore: true, title: "This user is a moderator." });
+    if(this.banned) badges.push({ text: "Бан", style: "danger", title: "Пользователь заблокирован за нарушение правил." });
+    else if(this.isMarkedForDeletion()) badges.push({ text: "Удалён", style: "danger", title: "Пользователь удалил свой аккаунт." });
+    else if(this.deactivated) badges.push({ text: "Отключён", style: "danger", title: "Пользователь отключил свой аккаунт." });
+    if(this.admin) badges.push({ text: "Админ", style: "warning", inlineBefore: true, title: "Администратор." });
+    else if(this.moderator) badges.push({ text: "Модератор", shortText: "Мод", style: "warning", inlineBefore: true, title: "Модератор." });
     return badges;
 }
 

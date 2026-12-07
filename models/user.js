@@ -455,11 +455,12 @@ UserSchema.statics.isTOSAgreementCurrentlyRequired = function() {
 }
 
 UserSchema.methods.canPlaceCustomColours = function() {
-    return this.admin || this.moderator;
+    return true;
 }
 
 UserSchema.methods.canPlaceColour = function(hex, app) {
-    if(this.canPlaceCustomColours()) return true;
+    if (typeof hex !== "string") return false;
+    if (this.canPlaceCustomColours()) return /^#?[a-f\d]{6}$/i.test(hex);
     return app.colours.includes(hex.toUpperCase());
 }
 

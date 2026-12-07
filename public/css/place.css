@@ -728,6 +728,9 @@ body.signed-in #placing-modal.shown, body.signed-in #place-timer.shown {
 
 
 #loading .icon {
+	position: relative;
+	left: 3%;
+	image-rendering: pixelated;
 	-webkit-animation: flair 0.8s ease-in-out infinite both;
 	-moz-animation: flair 0.8s ease-in-out infinite both;
 	animation: flair 0.8s ease-in-out infinite both;

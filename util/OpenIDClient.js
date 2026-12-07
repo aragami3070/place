@@ -64,7 +64,7 @@ async function createAuthRequest(config) {
     url.searchParams.set("response_type", "code");
     url.searchParams.set("client_id", oc.clientId);
     url.searchParams.set("redirect_uri", redirectURI(config));
-    url.searchParams.set("scope", oc.scopes || "openid profile email");
+    url.searchParams.set("scope", oc.scopes || "openid profile");
     url.searchParams.set("state", state);
     url.searchParams.set("nonce", nonce);
     url.searchParams.set("code_challenge", b64url(crypto.createHash("sha256").update(verifier).digest()));

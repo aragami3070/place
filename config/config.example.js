@@ -103,7 +103,7 @@ module.exports = {
         "issuer": process.env.OPENID_ISSUER,
         "clientId": process.env.OPENID_CLIENT_ID,
         "clientSecret": process.env.OPENID_CLIENT_SECRET,
-        "scopes": process.env.OPENID_SCOPES || "openid profile email",
+        "scopes": process.env.OPENID_SCOPES || "openid profile",
         "usernameClaim": process.env.OPENID_USERNAME_CLAIM || "preferred_username",
         "groupsClaim": process.env.OPENID_GROUPS_CLAIM || "groups",
         "requiredGroup": process.env.OPENID_REQUIRED_GROUP || "", // необязательно: пускать только членов группы

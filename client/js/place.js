@@ -152,7 +152,7 @@ var place = {
     selectedColour: null, handElement: null, unlockTime: null, fullUnlockTime: null, secondTimer: null, lastUpdatedCoordinates: {x: null, y: null}, loadedImage: false,
     notificationHandler: notificationHandler, hashHandler: hashHandler,
     messages: null,
-    isOutdated: false, lastPixelUpdate: null,
+    isOutdated: false, lastPixelUpdate: null, imageLoadVersion: 0, loadingBoard: false, pendingTiles: [],
     colours: null, pixelFlags: null, canPlaceCustomColours: false, hasTriedToFetchAvailability: false, customColour: null,
     cursorX: 0, cursorY: 0,
     templatesEnabled: false,
@@ -320,16 +320,26 @@ var place = {
     getCanvasImage: function() {
         if(this.loadedImage) return;
         var app = this;
-        this.adjustLoadingScreen("Загрузка…");;
+        var version = ++this.imageLoadVersion;
+        if (!this.loadingBoard) this.pendingTiles = [];
+        this.loadingBoard = true;
+        this.adjustLoadingScreen("Загрузка…");
         this.loadImage().then((image) => {
+            if (version !== app.imageLoadVersion) return;
+            if (image.width !== image.height) throw new Error("Некорректный размер поля.");
+            if (image.width !== size) app.resizeCanvas(image.width);
             app.adjustLoadingScreen();
             app.canvasController.clearCanvas();
             app.canvasController.drawImage(image);
+            app.pendingTiles.forEach((tile) => app.canvasController.setPixel(`#${tile.colour}`, tile.x, tile.y));
+            app.pendingTiles = [];
+            app.loadingBoard = false;
             app.updateDisplayCanvas();
             app.displayCtx.imageSmoothingEnabled = false;
             app.loadedImage = true;
             app.lastPixelUpdate = Date.now() / 1000;
         }).catch((err) => {
+            if (version !== app.imageLoadVersion) return;
             console.error("Error loading board image", err);
             if(typeof err.status !== "undefined" && err.status === 503) {
                 app.adjustLoadingScreen("Ожидание сервера…");
@@ -467,16 +477,10 @@ var place = {
     initializeSocketConnection() {
         this.socket.on("open", () => {
             if(!this.isOutdated) return;
-            if(Date.now() / 1000 - this.lastPixelUpdate > 60) {
-                // 1 minute has passed
-                console.log("We'll need to get the entire board image because the last update was over a minute ago.");
-                this.loadedImage = false;
-                this.getCanvasImage();
-                this.isOutdated = false;
-            } else {
-                console.log("The last request was a minute or less ago, we can just get the changed pixels over websocket.")
-                this.requestPixelsAfterDate(this.lastPixelUpdate)
-            }
+            // Размер мог измениться, пока соединение было разорвано.
+            this.loadedImage = false;
+            this.getCanvasImage();
+            this.isOutdated = false;
         });
 
         this.socket.on("close", () => {
@@ -487,6 +491,7 @@ var place = {
             tile_placed: this.liveUpdateTile.bind(this),
             tiles_placed: this.liveUpdateTiles.bind(this),
             server_ready: this.getCanvasImage.bind(this),
+            board_resized: this.boardResized.bind(this),
             user_change: this.userCountChanged.bind(this),
             admin_broadcast: this.adminBroadcastReceived.bind(this),
             reload_client: () => window.location.reload(),
@@ -511,6 +516,22 @@ var place = {
         return {x: getRandomTileNumber(), y: getRandomTileNumber()};
     },
 
+    boardResized: function() {
+        this.loadedImage = false;
+        this.getCanvasImage();
+    },
+
+    resizeCanvas: function(newSize) {
+        var delta = (newSize - size) / 2;
+        size = newSize;
+        this.canvas.width = newSize;
+        this.canvas.height = newSize;
+        this.canvasController.init(this.canvas);
+        $(this.cameraController).css({height: `${size}px`, width: `${size}px`});
+        this.setCanvasPosition(this.panX + delta, this.panY + delta);
+        if (this.zooming.wasZoomedFullyOut) this.setZoomScale(0);
+    },
+
     liveUpdateTiles: function(data) {
         if(!data.pixels) return;
         data.pixels.forEach((pixel) => this.liveUpdateTile(pixel));
@@ -518,6 +539,7 @@ var place = {
 
     liveUpdateTile: function (data) {
         this.lastPixelUpdate = Date.now() / 1000;
+        if (this.loadingBoard) this.pendingTiles.push(data);
         this.setPixel(`#${data.colour}`, data.x, data.y);
     },
 

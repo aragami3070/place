@@ -8,7 +8,7 @@ module.exports = {
     "secret": process.env.SECRET || "CHANGETHISDONTUSETHISITSINSECURE", // <------- ЗАДАЙ SECRET В .env, значение по умолчанию небезопасно
     "database": "mongodb://localhost/place",
     "port": 3000,
-    "boardSize": 1600,
+    // Board size is stored in MongoDB and starts at 256.
     "onlyListenLocal": true,
     "trustProxyDepth": 1, // How many levels of proxy to trust for IP
     "debug": false,

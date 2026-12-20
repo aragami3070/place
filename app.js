@@ -29,8 +29,8 @@ app.loadConfig = (path = "./config/config") => {
     app.colours = [... new Set((app.config.colours || ["#FFFFFF", "#E4E4E4", "#888888", "#222222", "#FFA7D1", "#E50000", "#E59500", "#A06A42", "#E5D900", "#94E044", "#02BE01", "#00D3DD", "#0083C7", "#0000EA", "#CF6EE4", "#820080"]).map((c) => c.toUpperCase()))];
     if(!app.config.siteName) app.config.siteName = "Place";
     if(!app.config.enableChangelogs) app.config.enableChangelogs = true;
-    if(!app.config.boardSize) app.config.boardSize = 1600; // default to 1600 if not specified in config
-    if(oldConfig && (oldConfig.secret != app.config.secret || oldConfig.database != app.config.database || oldConfig.boardSize != app.config.boardSize)) {
+    app.config.boardSize = oldConfig ? oldConfig.boardSize : 256;
+    if(oldConfig && (oldConfig.secret != app.config.secret || oldConfig.database != app.config.database)) {
         app.logger.log("Configuration", "We are stopping the Place server because the database URL, secret, and/or board image size has been changed, which will require restarting the entire server.");
         process.exit(0);
     }
@@ -59,15 +59,8 @@ app.moduleManager.loadAll();
 app.dataFolder = path.resolve(__dirname, ".place-data");
 if (!fs.existsSync(app.dataFolder)) fs.mkdirSync(app.dataFolder);
 
-// Get image handler
+// The persisted size must be loaded before constructing the image manager.
 app.paintingManager = PaintingManager(app);
-app.logger.info('Startup', "Loading image from the database…");
-app.paintingManager.loadImageFromDatabase().then((image) => {
-    app.paintingManager.startTimer();
-    app.logger.info('Startup', "Successfully loaded image from database.");
-}).catch((err) => {
-    app.logger.capture("Error while loading the image from database: " + err);
-});
 
 app.leaderboardManager = LeaderboardManager(app);
 app.userActivityController = UserActivityManager(app);
@@ -113,8 +106,21 @@ const handlePendingDeletions = () => {
     }, 30 * Math.pow(10, 3));
 }
 
-mongoose.connection.once('connected', () => {
-    handlePendingDeletions();
+mongoose.connection.once('connected', async () => {
+    try {
+        const BoardSettings = require("./models/boardSettings");
+        const settings = await BoardSettings.findOneAndUpdate({ _id: "board" }, { $setOnInsert: { size: 256 } }, { upsert: true, new: true });
+        if (!Number.isInteger(settings.size) || settings.size < 256 || settings.size > 4096) throw new Error("Invalid persisted board size");
+        app.config.boardSize = settings.size;
+        await app.paintingManager.loadImageFromDatabase();
+        app.paintingManager.startTimer();
+        handlePendingDeletions();
+        app.restartServer();
+        app.logger.info('Startup', "Successfully loaded image from database.");
+    } catch (err) {
+        app.logger.capture("Error while loading the board: " + err);
+        process.exit(1);
+    }
 });
 
 // Process JS
@@ -135,7 +141,6 @@ app.restartServer = () => {
         app.logger.log('Startup', `Started Place server on port ${app.config.port}${app.config.onlyListenLocal ? " (only listening locally)" : ""}.`);
     });
 }
-app.restartServer();
 app.recreateRoutes = () => {
     app.moduleManager.fireWhenLoaded((manager) => {
         function initializeServer(directories, routes = []) {

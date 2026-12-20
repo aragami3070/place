@@ -1,3 +1,4 @@
+const validCoordinates = require("../util/validCoordinates");
 const Pixel = require("../models/pixel")
 
 exports.getAPIPixelInfo = (req, res, next) => {
@@ -5,7 +6,8 @@ exports.getAPIPixelInfo = (req, res, next) => {
         req.place.reportError("Pixel data retrieve error: " + err);
         return res.status(500).json({ success: false, error: { message: "An error occurred while trying to look up information about that pixel." } })
     }
-    if(!req.query.x || !req.query.y) return res.status(400).json( { success: false, error: { message: "You did not specify the coordinates of the pixel to look up.", code: "bad_request" } });
+    if(req.query.x == null || req.query.y == null) return res.status(400).json( { success: false, error: { message: "You did not specify the coordinates of the pixel to look up.", code: "bad_request" } });
+    if (!validCoordinates(req.query.x, req.query.y, req.place.config.boardSize)) return res.status(400).json({ success: false, error: { message: "Coordinates are out of bounds or invalid.", code: "invalid_coordinates" } });
     var overrideDataAccess = req.user && (req.user.moderator || req.user.admin);
     Pixel.find({xPos: req.query.x, yPos: req.query.y}).then((pixels) => {
         if (pixels.length <= 0) return res.json({ success: true, pixel: null });

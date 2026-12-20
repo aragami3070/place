@@ -7,7 +7,7 @@ const path = require("path");
 const regenerationInterval = 30; // in seconds
 
 function PaintingManager(app) {
-    const imageSize = app.config.boardSize;
+
     const cachedImagePath = path.resolve(app.dataFolder, "cached-board-image.png");
     const temporaryCachedImagePath = path.resolve(app.dataFolder, "cached-board-image.png.tmp");
     return {
@@ -21,15 +21,18 @@ function PaintingManager(app) {
         pixelsToPaint: [],
         pixelsToPreserve: null,
         isGenerating: false,
+        isResizing: false,
+        activePaints: 0,
+        fullyLoaded: false,
 
         createNewImage: function() {
-            return new Jimp(imageSize, imageSize, 0xFFFFFFFF);
+            return new Jimp(app.config.boardSize, app.config.boardSize, 0xFFFFFFFF);
         },
 
         getStartingImage: async function() {
             try {
                 const image = await Jimp.read(cachedImagePath);
-                if (image.bitmap.width != imageSize || image.bitmap.height != imageSize) return { image: await this.createNewImage(), canServe: false, skipImmediateCache: false };
+                if (image.bitmap.width != app.config.boardSize || image.bitmap.height != app.config.boardSize) return { image: await this.createNewImage(), canServe: false, skipImmediateCache: false };
                 return { image, canServe: true, skipImmediateCache: true };
             } catch (e) {
                 return { image: await this.createNewImage(), canServe: false, skipImmediateCache: false };
@@ -44,8 +47,8 @@ function PaintingManager(app) {
                     this.image = image;
                     this.firstGenerateAfterLoad = true;
                     await this.generateOutputImage(skipImmediateCache);
-                    if (!hasServed) resolve(image);
-                    hasServed = true;
+                    if (this.fullyLoaded && !hasServed) resolve(image);
+                    if (this.fullyLoaded) hasServed = true;
                 }
                 this.getStartingImage().then(async ({image, canServe, skipImmediateCache}) => {
                     if (canServe) {
@@ -61,7 +64,7 @@ function PaintingManager(app) {
                         Pixel.find({}).stream().on("data", (pixel) => {
                             const x = pixel.xPos, y = pixel.yPos;
                             const hex = Jimp.cssColorToHex(pixel.getHexColour());
-                            if (x >= 0 && y >= 0 && x < imageSize && y < imageSize) image.setPixelColor(hex, x, y);
+                            if (x >= 0 && y >= 0 && x < app.config.boardSize && y < app.config.boardSize) image.setPixelColor(hex, x, y);
                             loaded++;
                         }).on("end", () => {
                             clearInterval(progressUpdater);
@@ -69,13 +72,14 @@ function PaintingManager(app) {
                             if (this.pixelsToPreserve) this.pixelsToPreserve.forEach((data) => image.setPixelColor(data.colour, data.x, data.y));
                             this.pixelsToPreserve = null;
                             app.logger.info("Startup", `Applied pixels to image. Serving image...`);
-                            serveImage(image);
+                            this.fullyLoaded = true;
+                            serveImage(image).catch(reject);
                         }).on("error", (err) => {
                             this.pixelsToPreserve = null;
                             clearInterval(progressUpdater);
                             reject(err)
                         });
-                    });
+                    }).catch(reject);
                 }).catch((err) => reject(err));
             });
         },
@@ -147,11 +151,14 @@ function PaintingManager(app) {
         doPaint: function(colour, x, y, user) {
             var a = this;
             return new Promise((resolve, reject) => {
+                if (this.isResizing) return reject({message: "Board is being resized.", code: "not_ready"});
                 if (!this.hasImage) return reject({message: "Our servers are currently getting ready. Please try again in a moment.", code: "not_ready"});
                 if (app.temporaryUserInfo.isUserPlacing(user)) return reject({message: "You cannot place more than one tile at once.", code: "attempted_overload"});
                 app.temporaryUserInfo.setUserPlacing(user, true);
                 // Add to DB:
+                this.activePaints++;
                 user.addPixel(colour, x, y, app, (changed, err) => {
+                    this.activePaints--;
                     app.temporaryUserInfo.setUserPlacing(user, false);
                     if (err) return reject(err);
                     const pixelData = { x: x, y: y, colour: Jimp.rgbaToInt(colour.r, colour.g, colour.b, 255) };
@@ -172,8 +179,41 @@ function PaintingManager(app) {
             });
         },
 
+        resize: async function(size) {
+            if (this.isResizing || !this.fullyLoaded || !this.hasImage) throw new Error("Board is busy or not ready");
+            this.isResizing = true;
+            try {
+                while (this.activePaints || this.isGenerating) await new Promise(resolve => setTimeout(resolve, 10));
+                const image = await new Jimp(size, size, 0xFFFFFFFF);
+                this.pixelsToPaint.forEach(data => this.image.setPixelColor(data.colour, data.x, data.y));
+                this.pixelsToPaint = [];
+                image.blit(this.image, 0, 0);
+                const oldSize = app.config.boardSize;
+                const existingPixels = await Pixel.find({
+                    xPos: { $gte: 0, $lt: size }, yPos: { $gte: 0, $lt: size },
+                    $or: [{ xPos: { $gte: oldSize } }, { yPos: { $gte: oldSize } }]
+                });
+                existingPixels.forEach(pixel => image.setPixelColor(Jimp.cssColorToHex(pixel.getHexColour()), pixel.xPos, pixel.yPos));
+                const buffer = await image.getBufferAsync(Jimp.MIME_PNG);
+                const BoardSettings = require("../models/boardSettings");
+                const result = await BoardSettings.update({ _id: "board", size: app.config.boardSize }, { $set: { size } });
+                if (!result.n) throw new Error("Board size changed concurrently");
+                this.image = image;
+                this.outputImage = buffer;
+                this.imageHasChanged = false;
+                this.lastPixelUpdate = Math.floor(Date.now() / 1000);
+                app.config.boardSize = size;
+            } catch (err) {
+                this.imageHasChanged = true;
+                throw err;
+            } finally {
+                this.isResizing = false;
+            }
+        },
+
         startTimer: function() {
             setInterval(() => {
+                if (this.isResizing) return;
                 if (this.pixelsToPreserve) return app.logger.log("Painting Manager", "Will not start board image update, as board image is still being completely loaded...");
                 if (this.isGenerating) return app.logger.log("Painting Manager", "Will not start board image update, as board image is still being generated...");
                 if (!this.imageHasChanged) return app.logger.log("Painting Manager", "Not updating board image, no changes since last update.");

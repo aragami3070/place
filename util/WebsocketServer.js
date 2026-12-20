@@ -20,7 +20,7 @@ function WebsocketServer(app, httpServer) {
                         return;
                     }
                     const selectorDate = new Date(ts * 1000);
-                    Pixel.find({lastModified: {$gte: selectorDate}}).then((pixel) => {
+                    Pixel.find({lastModified: {$gte: selectorDate}, xPos: {$gte: 0, $lt: app.config.boardSize}, yPos: {$gte: 0, $lt: app.config.boardSize}}).then((pixel) => {
                         const info = pixel.map((p) => p.getSocketInfo());
                         socket.dispatch("tiles_placed", {pixels: info});
                     }).catch((err) => {

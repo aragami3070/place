@@ -171,7 +171,7 @@ UserSchema.methods.getInfo = function(app = null, getPixelInfo = true) {
     return new Promise((resolve, reject) => {
         var info = this.toInfo(app);
         if (getPixelInfo) {
-            this.getLatestAvailablePixel().then((pixel) => {
+            this.getLatestAvailablePixel(app).then((pixel) => {
                 info.latestPixel = pixel;
                 resolve(info);
             }).catch((err) => resolve(info));
@@ -351,11 +351,14 @@ UserSchema.methods.findSimilarIPUsers = function() {
     });
 }
 
-UserSchema.methods.getLatestAvailablePixel = function() {
+UserSchema.methods.getLatestAvailablePixel = function(app = null) {
     return new Promise((resolve, reject) => {
-        Pixel.findOne({
-            editorID: this.id
-        }, {}, {
+        const query = { editorID: this.id };
+        if (app) {
+            query.xPos = { $gte: 0, $lt: app.config.boardSize };
+            query.yPos = { $gte: 0, $lt: app.config.boardSize };
+        }
+        Pixel.findOne(query, {}, {
             sort: {
                 lastModified: -1
             }

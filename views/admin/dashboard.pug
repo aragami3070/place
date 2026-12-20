@@ -27,6 +27,14 @@ block adminContent
             h2.sub-header Administrator Actions
         .content#admin-actions Loading…
         - jsSnippets.push(`$("#admin-actions").html(renderServerActions())`);
+        .section-heading
+            h2.sub-header Размер поля
+        form#board-size-form
+            .form-group
+                label(for="board-size") Сторона квадратного поля, пикселей
+                input.form-control#board-size(type="number", min=config.boardSize, max=4096, step="1", value=config.boardSize, required)
+                p.help-block Текущий размер: #{config.boardSize} × #{config.boardSize}. Уменьшение недоступно; максимум — 4096.
+            button.btn.btn-primary(type="submit") Увеличить поле
     // Recent Actions
     .section-heading
         h2.sub-header Recent Actions

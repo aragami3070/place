@@ -211,6 +211,10 @@ function APIRouter(app) {
 
     // Admin APIs
 
+    router.post("/admin/board-size", requireUser, (req, res, next) => {
+        if (!req.user.admin) return res.status(403).json({ success: false, error: { message: "Administrator access required.", code: "unauthorized" } });
+        next();
+    }, AdminActionsController.resizeBoard);
     router.get("/admin/stats", app.modMiddleware, AdminActionsController.getAPIStats);
     router.get("/admin/pixel-history", app.adminMiddleware, AdminActionsController.getPixelHistory);
     router.get("/admin/refresh_clients", app.adminMiddleware, AdminActionsController.apiRefreshClients);

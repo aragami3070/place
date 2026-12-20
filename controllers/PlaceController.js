@@ -1,3 +1,4 @@
+const validCoordinates = require("../util/validCoordinates");
 const path = require("path");
 const fs = require("fs");
 const User = require("../models/user");
@@ -19,8 +20,9 @@ exports.postAPIPixel = (req, res, next) => {
             const timer = await buildTimerPayload(user, req.place);
             return res.status(429).json({ success: false, error: { message: "You cannot place yet.", code: "slow_down", timer: timer } });
         }
-        if (!req.body.x || !req.body.y || !req.body.hex) return res.status(400).json({ success: false, error: { message: "You need to include all paramaters", code: "invalid_parameters" } });
-        var x = Number.parseInt(req.body.x), y = Number.parseInt(req.body.y);
+        if (req.body.x == null || req.body.y == null || !req.body.hex) return res.status(400).json({ success: false, error: { message: "You need to include all paramaters", code: "invalid_parameters" } });
+        if (!validCoordinates(req.body.x, req.body.y, req.place.config.boardSize)) return res.status(400).json({ success: false, error: { message: "Coordinates are out of bounds or invalid.", code: "invalid_coordinates" } });
+        var x = Number(req.body.x), y = Number(req.body.y);
         if(Number.isNaN(x) || Number.isNaN(y)) return res.status(400).json({ success: false, error: { message: "Your coordinates were incorrectly formatted", code: "invalid_parameters" } });
         if (!user.canPlaceColour(req.body.hex, req.place)) return res.status(400).json({ success: false, error: { message: "You can't place that colour.", code: "disallowed_colour" } });
         var rgb = req.place.paintingManager.getColourRGB(req.body.hex);

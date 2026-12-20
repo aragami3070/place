@@ -1,3 +1,4 @@
+const validCoordinates = require("../util/validCoordinates");
 const ChatMessage = require("../models/chatMessage");
 const ActionLogger = require("../util/ActionLogger")
 
@@ -14,7 +15,8 @@ exports.getAPIChat = (req, res, next) => {
 };
 
 exports.postAPIChatMessage = (req, res, next) => {
-    if(!req.body.text || !req.body.x || !req.body.y) return res.status(400).json({ success: false, error: { message: "You did not specify the required information to send a message.", code: "bad_request" } });
+    if(!req.body.text || req.body.x == null || req.body.y == null) return res.status(400).json({ success: false, error: { message: "You did not specify the required information to send a message.", code: "bad_request" } });
+    if (!validCoordinates(req.body.x, req.body.y, req.place.config.boardSize)) return res.status(400).json({ success: false, error: { message: "Coordinates are out of bounds or invalid.", code: "invalid_coordinates" } });
     if(req.body.text.length < 1 || req.body.text.length > 250) return  res.status(400).json( { success: false, error: { message: "Your message must be shorter than 250 characters and may not be blank.", code: "message_text_length" } });
     ChatMessage.createMessage(req.place, req.user.id, req.body.text, req.body.x, req.body.y).then((message) => {
         message.getInfo().then((info) => {

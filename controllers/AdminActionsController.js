@@ -101,3 +101,17 @@ exports.deleteUser = (req, res, next) => {
         return res.json({success: true});
     }).catch((err) => res.status(400).json({success: false, error: {message: "No user with that ID exists.", code: "user_doesnt_exist"}}));
 };
+exports.resizeBoard = async (req, res) => {
+    const value = req.body.size;
+    const size = typeof value === "number" ? value : (typeof value === "string" && /^\d+$/.test(value) ? Number(value) : NaN);
+    if (!Number.isSafeInteger(size) || size <= req.place.config.boardSize || size > 4096) return res.status(400).json({ success: false, error: { message: "Size must be an integer greater than the current size and at most 4096.", code: "invalid_size" } });
+    if (req.place.paintingManager.isResizing || !req.place.paintingManager.fullyLoaded) return res.status(503).json({ success: false, error: { message: "Board is busy or not ready.", code: "not_ready" } });
+    try {
+        await req.place.paintingManager.resize(size);
+        req.place.websocketServer.broadcast("board_resized", { size });
+        return res.json({ success: true, size });
+    } catch (err) {
+        req.place.reportError("Error resizing board: " + err);
+        return res.status(500).json({ success: false, error: { message: "Could not resize board.", code: "resize_failed" } });
+    }
+};

@@ -1,3 +1,4 @@
+const validCoordinates = require("../util/validCoordinates");
 const Warp = require("../models/warp");
 
 exports.getWarps = (req, res, next) => {
@@ -10,7 +11,8 @@ exports.getWarps = (req, res, next) => {
 };
 
 exports.postWarp = (req, res, next) => {
-    if(!req.body.x || !req.body.y || !req.body.name) return res.status(400).json({success: false, error: {message: "You didn't specify the coordinates or name to create the warp with.", code: "bad_request"}});
+    if(req.body.x == null || req.body.y == null || !req.body.name) return res.status(400).json({success: false, error: {message: "You didn't specify the coordinates or name to create the warp with.", code: "bad_request"}});
+    if (!validCoordinates(req.body.x, req.body.y, req.place.config.boardSize)) return res.status(400).json({ success: false, error: { message: "Coordinates are out of bounds or invalid.", code: "invalid_coordinates" } });
     Warp.createWarp(req.body.x, req.body.y, req.body.name, req.user.id, (warp, err) => {
         if(!warp) return res.status(400).json({success: false, error: err});
         res.json({success: true, warp: warp.toInfo()});

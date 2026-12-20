@@ -15,7 +15,10 @@ exports.postAPIPixel = (req, res, next) => {
         if (!req.pass) return res.status(403).json({ success: false, error: { message: "You cannot do that.", code: "unauthorized" } });
     }
     async function paintWithUser(user) {
-        if (!(await user.canPlace(req.place))) return res.status(429).json({ success: false, error: { message: "You cannot place yet.", code: "slow_down" } });
+        if (!(await user.canPlace(req.place))) {
+            const timer = await buildTimerPayload(user, req.place);
+            return res.status(429).json({ success: false, error: { message: "You cannot place yet.", code: "slow_down", timer: timer } });
+        }
         if (!req.body.x || !req.body.y || !req.body.hex) return res.status(400).json({ success: false, error: { message: "You need to include all paramaters", code: "invalid_parameters" } });
         var x = Number.parseInt(req.body.x), y = Number.parseInt(req.body.y);
         if(Number.isNaN(x) || Number.isNaN(y)) return res.status(400).json({ success: false, error: { message: "Your coordinates were incorrectly formatted", code: "invalid_parameters" } });

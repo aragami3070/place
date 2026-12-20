@@ -926,8 +926,11 @@ var place = {
 
     doTimer: function(data) {
         this.updateQuotaDisplay(data && data.quota);
+        if (this.secondTimer) clearInterval(this.secondTimer);
+        this.secondTimer = null; this.unlockTime = null; this.fullUnlockTime = null;
+        document.title = this.originalTitle;
+        if(data.canPlace || (data.quota && data.quota.intervalOnly)) return this.changePlaceTimerVisibility(false);
         this.changePlaceTimerVisibility(true);
-        if(data.canPlace) return this.changePlaceTimerVisibility(false);
         this.deselectColour();
         this.unlockTime = (new Date().getTime() / 1000) + data.seconds;
         this.fullUnlockTime = data.seconds;
@@ -1138,16 +1141,21 @@ var place = {
             this.changePlacingModalVisibility(true);
             var hex = this.getCurrentColourHex();
             this.placing = true;
-            placeAjax.post("/api/place", { x: x, y: y, hex: hex }, "Не удалось поставить пиксель.", () => {
+            placeAjax.post("/api/place", { x: x, y: y, hex: hex }, null, () => {
                 this.changePlacingModalVisibility(false);
                 this.placing = false;
             }).then((data) => {
                 this.popoutController.loadActiveUsers();
                 this.setPixel(hex, x, y);
-                this.changeSelectorVisibility(false);
                 if(data.timer) this.doTimer(data.timer);
                 else this.updatePlaceTimer();
-            }).catch(() => {});
+            }).catch((err) => {
+                if (err && err.code === "slow_down" && err.timer) {
+                    this.doTimer(err.timer);
+                    return;
+                }
+                window.alert(err && err.message ? err.message : "Не удалось поставить пиксель.");
+            });
         }
     },
 

@@ -13,7 +13,7 @@ function getQuotaConfig(app) {
     const q = (app && app.config && app.config.placeQuota) || {};
     const configuredLimit = q.limitHour !== undefined ? q.limitHour : q.limit5h;
     const limitHour = Number.isFinite(configuredLimit) && configuredLimit > 0 ? configuredLimit : 50;
-    const minInterval = Number.isFinite(q.minInterval) && q.minInterval >= 0 ? q.minInterval : 3;
+    const minInterval = Number.isFinite(q.minInterval) && q.minInterval >= 0 ? q.minInterval : 0.1;
     return { limitHour, minInterval };
 }
 
@@ -26,7 +26,8 @@ async function computeQuotaState(user, app) {
                 strategy: "quota",
                 unlimited: true,
                 remainingHour: limitHour,
-                limitHour
+                limitHour,
+                intervalOnly: false
             }
         };
     }
@@ -36,7 +37,7 @@ async function computeQuotaState(user, app) {
     if (minInterval > 0 && user.lastPlace) {
         const diffSec = (now - user.lastPlace.getTime()) / 1000;
         if (diffSec < minInterval) {
-            waitMin = Math.ceil(Math.min(minInterval, minInterval - diffSec));
+            waitMin = Math.min(minInterval, minInterval - diffSec);
         }
     }
 
@@ -65,7 +66,8 @@ async function computeQuotaState(user, app) {
             unlimited: false,
             remainingHour,
             limitHour,
-            resetHourSeconds
+            resetHourSeconds,
+            intervalOnly: waitMin > 0 && waitHour <= 0
         }
     };
 }

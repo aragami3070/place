@@ -18,7 +18,7 @@ module.exports = {
     "placeCooldownStrategy": "quota", // "fixed" | "quota"
     "placeQuota": {
         "limitHour": 50,
-        "minInterval": 3
+        "minInterval": 0.1 // секунды (100 мс)
     },
     'enableChangelogs': true,
     'siteName': 'Place',

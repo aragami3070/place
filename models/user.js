@@ -26,11 +26,11 @@ var UserSchema = new Schema({
         type: Date,
         required: false
     },
-    quota5hStart: {
+    quota5hStart: { // Старое поле для перехода на часовое окно.
         type: Date,
         required: false
     },
-    quotaWeekStart: {
+    quotaHourStart: {
         type: Date,
         required: false
     },

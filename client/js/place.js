@@ -921,9 +921,7 @@ var place = {
             if (rem <= 0) val.addClass("is-empty");
             else if (rem / limit <= 0.2) val.addClass("is-low");
         }
-        addItem("5ч:", quota.remaining5h, quota.limit5h);
-        $("<span>").addClass("quota-sep").text("•").appendTo(el);
-        addItem("Неделя:", quota.remainingWeek, quota.limitWeek);
+        addItem("1ч:", quota.remainingHour, quota.limitHour);
     },
 
     doTimer: function(data) {

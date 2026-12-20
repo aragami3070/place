@@ -17,8 +17,7 @@ module.exports = {
     "placeTimeout": 60,
     "placeCooldownStrategy": "quota", // "fixed" | "quota"
     "placeQuota": {
-        "limit5h": 50,
-        "limitWeek": 300,
+        "limitHour": 50,
         "minInterval": 3
     },
     'enableChangelogs': true,

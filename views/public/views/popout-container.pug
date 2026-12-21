@@ -13,16 +13,10 @@
         .tab-content#leaderboardTab(data-tab-name="leaderboard")
             .coming-soon
                 p Загрузка…
-        if user
-            .tab-content#achievementsTab(data-tab-name="achievements")
-                .coming-soon
-                    p Скоро
         .tab-content#activeUsersTab(data-tab-name="active-users")
             .coming-soon
                 p Загрузка…
     .tabbar
         .tab.active(data-tab-name="chat", title="Чат"): i.fa.fa-comments
         .tab(data-tab-name="leaderboard", title="Лидерборд"): i.fa.fa-trophy
-        if user
-            .tab(data-tab-name="achievements", title="Достижения"): i.fa.fa-star
         .tab(data-tab-name="active-users", title="Онлайн"): i.fa.fa-users

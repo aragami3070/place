@@ -10,7 +10,7 @@ block dependencies
 - if(typeof isPoppedOut === "undefined") isPoppedOut = false;
 - var userAdmin = user ? user.admin : false, userMod = user ? user.moderator || userAdmin : false;
 - if(typeof needsHelp === "undefined") needsHelp = false;
-- var resourceVersion = "34"; // Increment this when you make a change to the HTML that absolutely requires CSS or JS refreshing
+- var resourceVersion = "35"; // Increment this when you make a change to the HTML that absolutely requires CSS or JS refreshing
 - css = resources.css.concat(css);
 - var bodyClasses = ["fixed-navbar"];
 - if (user) bodyClasses.push("signed-in");
@@ -68,9 +68,9 @@ html(lang="ru")
     meta(name="csrf-token" content=_csrf)
     meta(name="place-site-name", content=config.siteName)
     // Hard CSS
-    link(href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700", rel="stylesheet")
-    link(href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css", rel="stylesheet")
-    link(href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css", rel="stylesheet")
+    link(href="/vendor/open-sans-6.0.2/index.css", rel="stylesheet")
+    link(href="/vendor/bootstrap-3.3.7/dist/css/bootstrap.min.css", rel="stylesheet")
+    link(href="/vendor/font-awesome-4.7.0/css/font-awesome.min.css", rel="stylesheet")
     // Provided CSS
     - css.unshift("/css/global.css")
     each item in [...new Set(css)]
@@ -78,11 +78,6 @@ html(lang="ru")
     link(href="/css/festive-tokens.css?v=" + resourceVersion, rel="stylesheet")
     link(href="/css/festive-nav.css?v=" + resourceVersion, rel="stylesheet")
     +getViewExtensions("head")
-    // Shivs
-    <!--[if lt IE 9]>
-      script(src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js")
-      script(src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js")
-    <![endif]-->
   body(class=bodyClasses, data-user-is-mod=(userMod ? "true" : "false"), data-user-is-admin=(userAdmin ? "true" : "false"), data-user-id=(user ? user.id : ""))
     +getViewExtensions("body")
     nav#page-nav(class=`navbar navbar-default navbar-fixed-top${isAdmin ? " navbar-inverse" : ""}${navbarSupportsTopMode ? " supports-top" : ""}`)
@@ -175,14 +170,13 @@ html(lang="ru")
         +getViewExtensions("footer")
       
     // Scripts
-    script(src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js")
-    script(src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js", integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa", crossorigin="anonymous")
-    script(src="https://cdn.polyfill.io/v2/polyfill.min.js")
+    script(src="/vendor/jquery-1.12.4/dist/jquery.min.js")
+    script(src="/vendor/bootstrap-3.3.7/dist/js/bootstrap.min.js", integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa", crossorigin="anonymous")
     if typeof config.publicRaven !== "undefined" && config.publicRaven
-      script(src="https://cdn.ravenjs.com/3.25.2/raven.min.js", crossorigin="anonymous")
+      script(src="/vendor/raven-js-3.25.2/dist/raven.min.js", crossorigin="anonymous")
       script.
           Raven.config('#{config.publicRaven}').install();
-    - js.unshift("https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js", "/js/cookies-eu-banner.min.js", "/js/build/site.js");
+    - js.unshift("/vendor/js-cookie-2.2.1/src/js.cookie.js", "/js/cookies-eu-banner.min.js", "/js/build/site.js");
     each item in [...new Set(js)]
         script(src=item + "?v=" + resourceVersion)
     each item in [...new Set(jsSnippets.concat(jsModSnippets))]

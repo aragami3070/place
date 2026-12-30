@@ -3,7 +3,7 @@ html {
   min-height: 100%;
 }
 body {
-  font-family: "Open Sans", -apple-system-font, BlinkMacSystemFont, "San Francisco", "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Open Sans Variable", -apple-system-font, BlinkMacSystemFont, "San Francisco", "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
   background: #f8f9fd;
   display: flex;
   min-height: 100vh;

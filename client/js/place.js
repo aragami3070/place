@@ -291,7 +291,6 @@ var place = {
         $("<span>").attr("aria-hidden", "true").html("&times;").appendTo(this.dismissBtn);
 
         this.loadWarps();
-        this.layoutTemplates();
     },
 
     handleColourTextChange: function(premature = false) {
@@ -307,8 +306,6 @@ var place = {
             this.colours = data.availability.colours;
             this.pixelFlags = data.availability.flags;
             this.canPlaceCustomColours = data.availability.user && data.availability.user.canPlaceCustomColours;
-            this.templatesEnabled = data.availability.user && data.availability.user.hasTemplatesExperiment
-            this.layoutTemplates();
             this.setupColours();
         }).catch((err) => {
             this.hasTriedToFetchAvailability = true;
@@ -1274,16 +1271,16 @@ var place = {
             var warpInfo = $("<div>").addClass("warp-info");
             if(title) $("<span>").addClass("warp-title").text(title).appendTo(warpInfo);
             if(detail) $("<span>").addClass("warp-coordinates").text(detail).appendTo(warpInfo);
-            if(add) warpInfo.addClass("add").attr("title", "Create a warp at the current position").append("<span class=\"warp-title\"><i class=\"fa fa-plus\"></i></span>");
+            if(add) warpInfo.addClass("add").attr("title", "Поставить метку в текущей позиции").append("<span class=\"warp-title\"><i class=\"fa fa-plus\"></i></span>");
             else {
-                if(typeof deleteClickHandler === "function") $("<div>").addClass("warp-delete").attr("title", `Delete warp '${title}'`).html("<i class=\"fa fa-minus fa-fw\"></i>").click(deleteClickHandler.bind(app, warpInfo)).appendTo(warpInfo);
-                warpInfo.attr("title", `Warp to '${title}'`)
+                if(typeof deleteClickHandler === "function") $("<div>").addClass("warp-delete").attr("title", `Удалить метку «${title}»`).html("<i class=\"fa fa-minus fa-fw\"></i>").click(deleteClickHandler.bind(app, warpInfo)).appendTo(warpInfo);
+                warpInfo.attr("title", `Перейти к метке «${title}»`)
             }
             if(clickHandler) warpInfo.click(clickHandler.bind(app, warpInfo));
             return warpInfo;
         }
         var warpsContainer = $("#warps-ctn");
-        if(!this.warps) return warpsContainer.text("Couldn't load warps.");
+        if(!this.warps) return warpsContainer.text("Не удалось загрузить метки.");
         warpsContainer.html("");
         var warpInfoContainer = $("<div>").addClass("menu-section-content").appendTo($("<div>").addClass("menu-section-content-ctn").appendTo(warpsContainer));
         getWarpInfo(null, null, this.addNewWarpClicked, null, true).appendTo(warpInfoContainer);
@@ -1292,16 +1289,16 @@ var place = {
         } else {
             warpInfoContainer.addClass("empty");
             var explanation = $("<div>").addClass("warp-info explanation").appendTo(warpInfoContainer);
-            $("<span>").addClass("warp-title").text("Warps").appendTo(explanation);
-            $("<span>").addClass("warp-coordinates").text("Use warps to get around the canvas quickly. Save a position and warp to it later on.").appendTo(explanation);
+            $("<span>").addClass("warp-title").text("Метки").appendTo(explanation);
+            $("<span>").addClass("warp-coordinates").text("Сохраните место на холсте, чтобы быстро вернуться к нему позже.").appendTo(explanation);
         }
     },
 
     addNewWarpClicked: function(elem, event, input = null) {
-        var warpTitle = window.prompt(`Enter a title for this warp (at current position):`, input || "");
+        var warpTitle = window.prompt("Введите название метки для текущей позиции:", input || "");
         if(!warpTitle || warpTitle.length <= 0) return;
         var pos = this.getCoordinates();
-        placeAjax.post("/api/warps", {x: pos.x, y: pos.y, name: warpTitle}, "An unknown error occurred while attempting to create your warp.").then((response) => {
+        placeAjax.post("/api/warps", {x: pos.x, y: pos.y, name: warpTitle}, "Не удалось создать метку.").then((response) => {
             if(response.warp) this.warps.unshift(response.warp);
             this.layoutWarps();
         }).catch((err) => {
@@ -1313,7 +1310,7 @@ var place = {
         event.preventDefault();
         event.stopPropagation();
         if(elem.data("deleting") === true) return;
-        if(!window.confirm("Are you sure you want to delete this warp?")) return;
+        if(!window.confirm("Удалить эту метку?")) return;
         function setDeletingState(deleting) {
             elem.data("deleting", deleting);
             var icon = elem.find("i");
@@ -1323,7 +1320,7 @@ var place = {
         setDeletingState(true);
         var warpID = elem.attr("data-warp-id");
         if(!warpID) return;
-        placeAjax.delete("/api/warps/" + warpID, null, "An unknown error occurred while attempting to delete the specified warp.", () => setDeletingState(false)).then((response) => {
+        placeAjax.delete("/api/warps/" + warpID, null, "Не удалось удалить метку.", () => setDeletingState(false)).then((response) => {
             var index = this.warps.map((w) => w.id).indexOf(warpID);
             if(index >= 0) this.warps.splice(index, 1);
             this.layoutWarps();

@@ -37,16 +37,19 @@
 .palette-sparkle {
   position: absolute;
   z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
   color: #ffd26a;
   font-size: 15px;
   line-height: 1;
-  text-shadow: 5px 5px 0 #e8a93a;
   pointer-events: none;
 }
-.palette-sparkle-tl { left: 2px; top: 2px; }
-.palette-sparkle-tr { right: 5px; top: 2px; }
-.palette-sparkle-bl { left: 2px; bottom: 2px; }
-.palette-sparkle-br { right: 5px; bottom: 2px; }
+.palette-sparkle-tl { left: 0; top: 0; }
+.palette-sparkle-tr { right: 0; top: 0; }
+.palette-sparkle-bl { left: 0; bottom: 0; }
+.palette-sparkle-br { right: 0; bottom: 0; }
 #palette-ctn .palette-frame:has(#palette-quota.shown) {
   padding-top: 52px;
 }
